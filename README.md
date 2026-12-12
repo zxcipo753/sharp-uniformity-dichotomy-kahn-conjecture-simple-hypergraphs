@@ -70,8 +70,8 @@ A successful run ends with `PASS`. Section 13 describes the scope of the checks.
 | Shifted copies at $q=1,\ldots,5$ | 1, 8, 48, 256, 1,280 |
 | Five-point systems and integer cutoffs | 3,680 cases on 1,023 nonempty systems |
 | Matching rows enumerated for the vertex-test dual certificates | 225 |
-| Mixing outcomes, designation cases, marking outcomes | 3,492, 192, 768 |
-| Named negative controls | 92 |
+| Mixing outcomes, designation cases, marking outcomes, small-$\theta$ survival subsets | 3,492, 192, 768, 12,384 |
+| Named negative controls | 94 |
 
 The large finite certificates check half-weight matching covers, tight stars and explicit ordinary colorings. A coloring witness gives an upper bound. The general lower bounds, probabilistic estimates and infinite-family results are proved analytically in the manuscript.
 

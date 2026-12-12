@@ -381,8 +381,10 @@ a parity \(g(A)=|A\cap S|\bmod 2\) such that
 If \(|S|\ge2\), then \(\delta\ge1/24\).
 \end{lemma}
 \begin{proof}
-We use the Fourier argument for the Blum--Luby--Rubinfeld test
-\cite{BLR}. Set \(u(A)=(-1)^{f(A)}\),
+We follow the Fourier proof of the Blum--Luby--Rubinfeld linearity
+test \cite{BLR}, as refined in \cite{BCHKS}, and then treat the
+biased intersection distribution separately. Set
+\(u(A)=(-1)^{f(A)}\),
 \(\psi_S(A)=(-1)^{|A\cap S|}\) and
 \(\widehat u(S)=\E_A u(A)\psi_S(A)\). For two different sets
 \(S,T\), toggling any element of \(S\symd T\) reverses the sign of
@@ -420,8 +422,13 @@ Consequently \(3\delta\ge(9/16)(2/9)=1/8\).
 Let \(P(d)\), for any integer \(d\ge3\), have the two cycles with
 edges \(u_j u_{j+1}\), \(v_jv_{j+2}\) and \(d-2\) layers of spokes
 \(u_jv_j\), with indices in \(\mathbb Z_5\). Thus \(P(3)\) is the
-Petersen graph. We need a bound for a palette shared by many copies
-even when some copies are assigned too many colors.
+Petersen graph. Adding any finite multiset of perfect matchings to
+\(P(3)\) yields a class-two multigraph (see \cite[Lemma~3.1]{MMSW},
+where the result is attributed to Gr\"unewald and Steffen), and the
+parallel-spoke family \(P(d)\) was also used in \cite{PWphase}. We
+package the obstruction here in the quantitative palette-defect form
+needed for a palette shared by many copies, even when some copies are
+assigned too many colors.
 
 \begin{lemma}[Petersen defect]\label{lem:P}
 The graph \(P(d)\) is \(d\)-regular on ten vertices, with
@@ -1080,8 +1087,9 @@ before their values are sampled.
 
 \begin{lemma}[Lov\'asz local lemma]\label{lem:LLL}
 Suppose each of finitely many bad events shares trials with at most
-\(L-1\) other events, \(L\ge1\), and each has probability at most
-\(1/(4L)\). There is positive probability of avoiding them all.
+\(L-1\) other events, for an integer \(L\ge1\), and each has
+probability at most \(1/(4L)\). There is positive probability of
+avoiding them all.
 \end{lemma}
 \begin{proof}
 Write \(x=1/(2L)\). We prove that the conditional probability of
@@ -1499,8 +1507,10 @@ Use the weights and sums
 \end{align}
 All sums are over main choices. The omitted numerator in
 \(w_{ec}^{[x]}\) is replaced by one even for a zero frequency.
-This is an upper bound on the weight if \(x\) is selected in the
-final state. Indeed \(0\le f_x\le1/p_x\) throughout.
+Since \(0\le f_x\le1/p_x\) throughout, at every current array size
+\(b\) we have the pointwise inequality \(w_{ec}(b)\le w_{ec}^{[x]}(b)\),
+and at final array size \(b=1\) equality holds whenever \(x\) is
+active and selected in the final state.
 
 We record bounds valid even if all factors are replaced by their
 maxima. For a pair and a singleton the weight is at most
@@ -2365,13 +2375,15 @@ The \(1023\) nonempty simple triple systems on five labeled points
 give \(3680\) cases with integer cutoffs from one through \(C_2+1\).
 The program checks the heavy-pair counts and the block bounds for
 the sorted pair order. Small benchmark dual certificates in the
-vertex tests enumerate \(225\) matching rows. The program also
-checks numerical inequalities, \(3492\) path and cycle mixing
-outcomes, products with omitted factors, \(192\) designation cases
-and \(768\) marking outcomes on a two-job example. These last
-checks include single-mark resampling and normalization when the
-divisor is positive, with the joint survival comparison tested
-when \(\lambda\le\theta\). There are \(92\) named negative controls,
+vertex tests enumerate \(225\) matching rows. The program also checks numerical inequalities, \(3492\) path and
+cycle mixing outcomes, products with omitted factors, \(192\)
+designation cases, \(768\) marking outcomes on a two-job example
+(including single-mark resampling and normalization when the divisor
+is positive), and an exact small-\(\theta\) survival and
+provisional-mean check on two intersecting \(3\)-uniform jobs across
+\(8\) colors with four-point options at \(\lambda=\theta=1/8\)
+(\(12384\) point subsets of sizes \(0\) through \(3\), where
+\(18\theta^2=9/32<1\)). There are \(94\) named negative controls,
 each requiring a specified rejection. No exhaustive coloring search
 on the large systems is used.
 
@@ -2379,6 +2391,11 @@ on the large systems is used.
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
+
+\bibitem{BCHKS}
+M.~Bellare, D.~Coppersmith, J.~H\aa stad, M.~Kiwi and M.~Sudan,
+\href{https://doi.org/10.1109/18.556674}{\emph{Linearity testing in characteristic two}},
+IEEE Trans. Inform. Theory \textbf{42} (1996), no.~6, 1781--1795.
 
 \bibitem{BLR}
 M.~Blum, M.~Luby and R.~Rubinfeld,
@@ -2422,6 +2439,11 @@ D.~Y.~Kang, T.~Kelly, D.~K\"uhn, A.~Methuku and D.~Osthus,
 \href{https://doi.org/10.4171/8ECM/11}{\emph{Graph and hypergraph colouring via nibble methods: a survey}},
 in \emph{European Congress of Mathematics}, EMS Press, Berlin, 2023,
 pp.~771--823, \href{https://arxiv.org/abs/2106.13733}{arXiv:2106.13733}.
+
+\bibitem{MMSW}
+Y.~Ma, D.~Mattiolo, E.~Steffen and I.~H.~Wolf,
+\href{https://doi.org/10.1007/s00493-025-00144-4}{\emph{Sets of \(r\)-graphs that color all \(r\)-graphs}},
+Combinatorica \textbf{45} (2025), no.~2, article~16.
 
 \bibitem{McDiarmid}
 C.~J.~H.~McDiarmid, \emph{The solution of a timetabling problem},

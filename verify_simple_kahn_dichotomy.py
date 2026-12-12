@@ -95,7 +95,7 @@ def lp(E, rows, dual, objective):
             cov[i] += w
     check(all(x == 1 for x in cov), "wrong coverage")
     check(total == objective, "wrong objective")
-    check(len(dual) == len(E) and min(dual) >= 0, "negative price")
+    check(len(dual) == len(E) and all(x >= 0 for x in dual), "negative price")
     check(sum(dual) == total, "dual mass")
     stack = [(0, set(), Q(0))]
     count = 0
@@ -131,6 +131,8 @@ def cover(E, columns, color, D, a, exact=False):
 
 def lift(E, k):
     check(k >= 4 and all(1 <= len(e) <= 3 for e in E), "lift dimensions")
+    if not E:
+        return []
     z = max(max(e) for e in E) + 1
     out = []
     for e in E:
@@ -652,7 +654,7 @@ def regular_system(E, columns, color, k, D, a, p):
 
 
 def color_count(E, a, first=False):
-    # Recursion uses precisely the proper assignments counted in (11).
+    # Recursion uses precisely the proper assignments counted in (6.1).
     nbr = [set(j for j, f in enumerate(E) if j != i and set(e).intersection(f))
            for i, e in enumerate(E)]
     used = [-1] * len(E)
@@ -743,10 +745,13 @@ def instances():
                     p = 5 if k == 4 else 7
                     direct.append(regular_system(E[:size], obj.F[:size], obj.C[:size],
                                                  k, d, obj.a, p))
+    check(lengths == [348, 464, 580, 2784, 3248, 3712], "short network sizes")
     check(special == [14, 19, 24], "first failing prefixes")
+    check(direct == [10590, 10560, 22134, 22071], "regular example sizes")
+    check(sizes == (1, 8, 48, 256, 1280), "shift geometry sizes")
     extra = Core(9)
     errors, losses = extra.split_test()
-    check(errors > 0 and losses > 0, "noncanonical discrepancies")
+    check(errors == 1108 and losses == 2146, "noncanonical discrepancies")
     H = lift(extra.E, 4)
     lift_test(extra.E, H, 4)
     profile(H, 4, (9, 9, 9, 1))
@@ -821,6 +826,7 @@ def power_checks(degree=72, threshold=26, array=34, switch=8, step=2,
     check(Q(1, 2) * Q(1, 8) == Q(1, 16) and 2 * 33 == 66, "geometric sum")
     dom("mix width", [(300, 8*step)], 1, mix)
     dom("array log", [(35, 0)], 1, 1)
+    check(35 <= (1 << 96), "array log domination")
     dom("geometric dependence", [(2, 2*mix)], 1, 16*array)
     dom("init exponent", [(64*(6+102+6), 1)], 1, 32)
     dom("relative error", [(6600, -16), (300, -15)], 1, -8)
@@ -878,6 +884,8 @@ def blocks(E, cutoff):
 
 
 def validate_blocks(E, partitioning, threshold):
+    check(threshold > 0, "nonpositive cutoff")
+    check(len(E) == len(partitioning), "block row count")
     count, both = Counter(), Counter()
     for e, parts in zip(E, partitioning):
         check(all(len(p) in (1, 2) for p in parts), "large block")
@@ -1255,6 +1263,114 @@ def nibble():
     return cnt
 
 
+def nibble_small_theta(colors=8):
+    # Exact small-theta survival and provisional-mean test on two intersecting
+    # 3-uniform jobs with 4-point real options (1 shared + 2 private slots/color)
+    # and supplementary singletons, giving lambda = theta = 1/colors.
+    theta = Q(1, colors)
+    lam = Q(1, colors)
+    u = 1 - theta
+    p0 = theta * Q(1, colors)
+    p1 = theta * Q(1, colors)
+    ps = theta * Q(colors - 2, colors)
+    pp = theta * Q(colors - 1, colors)
+
+    def color_dist(slot_mask):
+        dist = defaultdict(Q)
+        for mask in range(1 << 7):
+            m0 = (mask >> 0) & 1
+            m1 = (mask >> 1) & 1
+            ms = (mask >> 2) & 1
+            ma0 = (mask >> 3) & 1
+            mb0 = (mask >> 4) & 1
+            ma1 = (mask >> 5) & 1
+            mb1 = (mask >> 6) & 1
+            prob = ((p0 if m0 else 1 - p0) *
+                    (p1 if m1 else 1 - p1) *
+                    (ps if ms else 1 - ps) *
+                    (pp if ma0 else 1 - pp) *
+                    (pp if mb0 else 1 - pp) *
+                    (pp if ma1 else 1 - pp) *
+                    (pp if mb1 else 1 - pp))
+            iso0 = 1 if (m0 and not (m1 or ms or ma0 or mb0)) else 0
+            iso1 = 1 if (m1 and not (m0 or ms or ma1 or mb1)) else 0
+            sup_hits = ((1 if (ms and not m0 and not m1) else 0) |
+                        ((1 if (ma0 and not m0) else 0) << 1) |
+                        ((1 if (mb0 and not m0) else 0) << 2) |
+                        ((1 if (ma1 and not m1) else 0) << 3) |
+                        ((1 if (mb1 and not m1) else 0) << 4))
+            surv_flags = 0
+            for k0_eq1 in (0, 1):
+                for k1_eq1 in (0, 1):
+                    r0 = iso0 & k0_eq1
+                    r1 = iso1 & k1_eq1
+                    hits = sup_hits | (0b00111 if r0 else 0) | (0b11001 if r1 else 0)
+                    if (hits & slot_mask) == 0:
+                        surv_flags |= 1 << (k0_eq1 + 2 * k1_eq1)
+            dist[(m0, m1, iso0, iso1, surv_flags)] += prob
+        return dist
+
+    def convolve(d1, d2):
+        out = defaultdict(Q)
+        for (c0, c1, h0, h1, s1), v1 in d1.items():
+            for (m0, m1, i0, i1, s2), v2 in d2.items():
+                nc0 = min(2, c0 + m0)
+                nc1 = min(2, c1 + m1)
+                out[(nc0, nc1, h0 | i0, h1 | i1, s1 & s2)] += v1 * v2
+        return out
+
+    base_untouched = color_dist(0)
+    untouched_pow = [{(0, 0, 0, 0, 0b1111): Q(1)}]
+    for _ in range(colors):
+        untouched_pow.append(convolve(untouched_pow[-1], base_untouched))
+    slot_dists = {sm: color_dist(sm) for sm in range(1, 32)}
+
+    @lru_cache(maxsize=None)
+    def survival_prob(need_j0, need_j1, touched_masks):
+        rem = colors - len(touched_masks)
+        cur = untouched_pow[rem]
+        for sm in touched_masks:
+            cur = convolve(cur, slot_dists[sm])
+        total = Q(0)
+        for (c0, c1, h0, h1, sflags), prob in cur.items():
+            k0_eq1 = 1 if c0 == 1 else 0
+            k1_eq1 = 1 if c1 == 1 else 0
+            if not (sflags & (1 << (k0_eq1 + 2 * k1_eq1))):
+                continue
+            if need_j0 and (h0 and k0_eq1):
+                continue
+            if need_j1 and (h1 and k1_eq1):
+                continue
+            total += prob
+        return total
+
+    pts = [("J", 0), ("J", 1)] + [("S", c, s) for c in range(colors) for s in range(5)]
+    subset_count = 0
+    for j in range(4):
+        for U in combinations(pts, j):
+            need_j0 = ("J", 0) in U
+            need_j1 = ("J", 1) in U
+            cmasks = defaultdict(int)
+            for item in U:
+                if item[0] == "S":
+                    cmasks[item[1]] |= 1 << item[2]
+            key_masks = tuple(sorted(cmasks.values()))
+            prob = survival_prob(need_j0, need_j1, key_masks)
+            check_survival(j, theta, lam, prob)
+            subset_count += 1
+    check(subset_count == sum(comb(2 + 5 * colors, j) for j in range(4)),
+          "small-theta subset count")
+
+    u_inv3 = Q(u.denominator, u.numerator) ** 3
+    mean_j0 = u_inv3 * survival_prob(False, False, (0b00111,))
+    mean_s = Q(2, colors) * u_inv3 * survival_prob(True, False, (0b00110,))
+    mean_p = Q(1, colors) * u_inv3 * survival_prob(True, False, (0b00101,))
+    check(abs(mean_j0 - Q(1)) <= 36 * theta ** 2, "small-theta job mean")
+    check(abs(mean_s - Q(2, colors)) <= 36 * theta ** 2, "small-theta shared slot mean")
+    check(abs(mean_p - Q(1, colors)) <= 36 * theta ** 2, "small-theta private slot mean")
+    return subset_count
+
+
 def controls():
     H = [(0, 1, 2), (2, 3, 4)]
     V = [(0, 1, 2), (3, 4, 5)]
@@ -1376,7 +1492,13 @@ def controls():
         ("underestimated inflation", "joint survival", dict(growth=11)),
         ("excessively tight update", "normalization error margin", dict(eta=32))):
         reject(name, why, power_checks, **params)
-    check(len(rejections) >= 40, "negative control count")
+    check(lift([], 4) == [], "empty lift")
+    check(lp([], [], [], 0) == 1, "empty lp")
+    reject("truncated block certificate", "block row count",
+           validate_blocks, [(0, 1, 2)], [], 1)
+    reject("surplus block certificate", "block row count",
+           validate_blocks, [(0, 1, 2)], [((0,), (1,), (2,)), ((0,), (1,), (2,))], 1)
+    check(len(rejections) == 94, "negative control count")
 
 
 def main():
@@ -1384,13 +1506,21 @@ def main():
     negative_budget()
     power_checks()
     print("Gaps 1/17945 and 1/17943; triple saving 1/72; exact inequalities OK")
-    print("Boolean functions checked=%d" % truth_tables())
+    bt = truth_tables()
+    check(bt == 276, "boolean function count")
+    print("Boolean functions checked=%d" % bt)
     instances()
     extra_geometry()
-    print("Five-vertex hypergraph and cutoff cases=%d" % boundary_tests())
-    print("Exhaustive dual matching rows=%d" % vertex_tests())
-    print("Mix outcomes=%d designation tests=%d mark outcomes=%d" %
-          (mix_tests(), reserve_tests(), nibble()))
+    bc = boundary_tests()
+    check(bc == 3680, "five-vertex cutoff count")
+    print("Five-vertex hypergraph and cutoff cases=%d" % bc)
+    vt = vertex_tests()
+    check(vt == 225, "dual matching row count")
+    print("Exhaustive dual matching rows=%d" % vt)
+    mt, rt, nt, st = mix_tests(), reserve_tests(), nibble(), nibble_small_theta()
+    check((mt, rt, nt, st) == (3492, 192, 768, 12384), "rounding check counts")
+    print("Mix outcomes=%d designation tests=%d mark outcomes=%d small-theta subsets=%d" %
+          (mt, rt, nt, st))
     controls()
     print("Distinct named semantic negative controls=%d" % len(rejections))
     print("PASS")
