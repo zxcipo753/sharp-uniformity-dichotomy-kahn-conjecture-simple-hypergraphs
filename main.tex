@@ -1,0 +1,2459 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{microtype,booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\clist}{\chi'_\ell}
+\newcommand{\cfracind}{\chi'_f}
+\newcommand{\blocks}{\mathcal B}
+\newcommand{\symd}{\mathbin{\triangle}}
+\DeclareMathOperator{\Ent}{Ent}
+
+\title{Sharp uniformity dichotomy for Kahn's conjecture on simple hypergraphs}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 13, 2026}
+\hypersetup{
+  pdftitle={Sharp uniformity dichotomy for Kahn's conjecture on simple hypergraphs},
+  pdfauthor={Qian Peng and Peiwei Wu}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Write \(D\) for the maximum degree and \(F\) for the fractional chromatic
+index of a hypergraph. For simple triples we prove a list chromatic
+index bound of \(F+O(D^{71/72})\), uniformly in the number of vertices
+and the pair codegrees. The leading term can be computed from \(D\)
+and the fractional chromatic index of a multigraph of selected pairs.
+In every uniformity \(k\ge4\) and at every degree \(D\ge3\) we construct
+simple regular hypergraphs with \(F=D\) and chromatic index at least
+\(D+D/17945\). We can also prescribe every integral excess from one
+through \(\lceil\lfloor D/3\rfloor/5981\rceil\).
+These estimates sharpen the two sides of the uniformity dichotomy
+for Kahn's conjecture. The upper bound uses local mixtures of graph
+matchings and a separate allocation for dependent choices. The lower
+bound counts, across the entire palette, the errors in assigning
+colors to families of Petersen graphs.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+How much of the cost of edge coloring is already visible in a fractional
+cover by matchings? For a fixed uniformity \(k\), Kahn's
+Conjecture~1.2 in \cite{Kahn00} asks whether
+\begin{equation}\label{eq:kahn}
+  \clist(H)\sim\chi'(H)\sim\cfracind(H)
+  \qquad\text{as }\cfracind(H)\longrightarrow\infty .
+\end{equation}
+Kahn established the ordinary and list comparisons for multigraphs
+\cite{Kahn96m,Kahn00}. With repeated edges allowed, the comparison
+fails already for triples \cite{PWgap}. The restriction to distinct
+edges changes the answer in precisely that uniformity.
+
+An edge of a finite hypergraph is a labeled object, also called a
+\emph{job}, whose support is a nonempty set of vertices. We identify
+a job with its support in incidence expressions. A hypergraph is
+\emph{simple} if the supports are distinct. In particular, two
+distinct triples may share a pair. A hypergraph is \emph{linear} if
+two different edges share at most one vertex. We put
+\[
+ d(S)=|\{e:S\subseteq e\}|,\qquad
+ C_r=\max_{|S|=r}d(S),\qquad D=C_1=\Delta(H),
+\]
+with empty maxima zero, and abbreviate \(d(\{v\})\) to \(d(v)\).
+A matching consists of jobs with disjoint supports. Its indicator
+has one coordinate for each label. The convex hull of these indicators
+is the matching polytope.
+
+The ordinary chromatic index \(\chi'\) is the minimum size of a
+partition into matchings. The list chromatic index \(\clist\) is the
+least integer \(a\) for which every assignment of lists of \(a\)
+colors admits a proper edge coloring from the lists. Write
+\[
+ F=F(H)=\cfracind(H)
+   =\min\left\{\sum_M w_M:\ w_M\ge0,\quad
+                  \sum_{M\ni e}w_M=1\ \text{for every }e\right\},
+\]
+where \(M\) ranges over matchings. One can reduce excess coverage of
+one job at a time by splitting a weight and deleting that job from
+one piece. A minimum exists by compactness upon bounding the total
+weight by the number of jobs. All three indices vanish on the empty
+system. For a nonempty system with edges of size at most \(k\),
+\begin{equation}\label{eq:basic}
+ D\le F\le\chi'\le\clist\le k(D-1)+1 .
+\end{equation}
+Indeed, a matching contains at most one job of a maximum star, an
+integral coloring gives a fractional cover, identical lists require
+an ordinary coloring, and a job meets at most \(k(D-1)\) other jobs.
+The last observation gives a greedy list coloring. In particular
+\(F\to\infty\) and \(D\to\infty\) are equivalent for bounded \(k\).
+
+\subsection{The two estimates}
+
+\begin{theorem}[Theorem A, simple triples]\label{thm:A}
+Let \(H\) be a nonempty simple \(3\)-uniform hypergraph of maximum
+degree \(D\ge1\), and put \(s=D^{1/72}\). Visit every vertex pair
+once, in any order. If at least \(Ds^{-26}\) still unassigned triples
+contain the current pair, assign it to all those triples. Form \(J\)
+with one edge for each assigned pair occurrence, keeping parallel
+edges, and put \(T=\max\{D,\cfracind(J)\}\). Then \(T\le F\) and
+\begin{equation}\label{eq:A}
+ \clist(H)\le\left\lceil T+2^{1026}D^{71/72}\right\rceil .
+\end{equation}
+For \(s\ge2^{1024}\) one may replace \(2^{1026}\) by \(800\).
+The estimates are uniform in the order of the pairs, the number of
+vertices, the lists and the pair codegrees, including \(C_2=D\).
+In particular,
+\[
+ \chi'(H)=F+O(D^{71/72}),\qquad
+ \clist(H)=F+O(D^{71/72}).
+\]
+\end{theorem}
+
+Projection of matchings gives the lower bound \(T\le F\). Thus the
+same estimate also bounds \(F-T\), for every choice of the order.
+The distinction between \(T\) and \(D\) matters even for a triangle
+of pairs, as Theorem~\ref{thm:boundary} illustrates.
+
+\begin{theorem}[Theorem B, higher uniformities]\label{thm:B}
+Let \(k\ge4\) and \(D\ge3\) be integers and set \(q=\lfloor D/3\rfloor\).
+\begin{enumerate}
+\item[\textup{(a)}] There are explicit simple \(k\)-uniform hypergraphs
+satisfying
+\begin{align}
+ C_1=C_2=C_3=F&=D,\qquad C_4=\cdots=C_k=1,\label{eq:profile}\\
+ D+\lceil q/5981\rceil&\le\chi'\le D+q .\label{eq:gap}
+\end{align}
+In particular \(\clist\ge\chi'\ge F+D/17945\), with \(17943\) in
+place of \(17945\) when \(3\mid D\). For \(q=1,2\) the full
+construction has \(\chi'=D+1\).
+\item[\textup{(b)}] For every integer \(1\le j\le\lceil q/5981\rceil\)
+there are explicit examples satisfying \eqref{eq:profile} with
+\(\chi'=D+j\).
+\item[\textup{(c)}] In both \textup{(a)} and \textup{(b)} the examples
+can be chosen \(D\)-regular.
+\end{enumerate}
+\end{theorem}
+
+The full construction requires no search for a coloring. It uses a
+finite selection of five permutations, which can itself be expensive.
+Prescribing the index uses an additional, potentially exponential,
+chromatic-polynomial test. Padding each labeled job privately preserves
+the entire matching polytope and all three indices. Regularization
+adds transversal edges and preserves the maximum codegrees, \(F\) and
+\(\chi'\). We make no assertion of matching-polytope or list-index
+preservation in this last step.
+
+\begin{corollary}\label{cor:split}
+For fixed \(k\ge2\), the asymptotic equivalence \eqref{eq:kahn} on
+simple \(k\)-uniform hypergraphs holds exactly when \(k\le3\).
+\end{corollary}
+\begin{proof}
+The graph case follows from \cite{Kahn96m,Kahn00}, and also by
+adjoining one private point to each graph edge and applying
+Theorem~\ref{thm:A}. This operation preserves the intersections of
+all labeled edges. For triples use \(D^{71/72}=o(F)\) in
+Theorem~\ref{thm:A}. In larger uniformities Theorem~\ref{thm:B}
+gives \(\chi'/F\ge1+1/17945\) along regular examples of unbounded
+degree.
+\end{proof}
+
+\subsection{Structure at the boundary}
+
+A repeated triple can impose the same three exclusions on many jobs.
+If we keep only two vertices and vary the third, we lose the exclusion
+against jobs meeting the old triple solely at its third vertex. One
+might try to recover it by sharing a pool of third vertices among
+many pairs. The next result quantifies the effect of such sharing.
+
+\begin{theorem}[Boundary cases for triples]\label{thm:boundary}
+The following statements hold for simple triple systems.
+\begin{enumerate}
+\item[\textup{(i)}] Let \(L\) be a nonempty simple graph, let \(Z\)
+be a disjoint set of \(m\ge1\) points, and take all triples
+\(e\cup\{z\}\) with \(e\in E(L)\), \(z\in Z\). Write \(mL\) for the
+multigraph obtained by repeating each edge \(m\) times. Then
+\begin{align*}
+ C_1&=\max\{m\Delta(L),|E(L)|\},\qquad C_2=\max\{m,\Delta(L)\},
+ \qquad C_3=1,\\
+ \chi'(H)&=\max\{\chi'(mL),|E(L)|\},\\
+ F(H)&=\max\{mF(L),|E(L)|\}.
+\end{align*}
+\item[\textup{(ii)}] If every triple meets a fixed \(b\)-set,
+\(b\ge2\), in at least two points, put
+\(P_b=\binom b2\) and \(R_b=P_b+\lfloor b/2\rfloor\). Then
+\begin{equation}\label{eq:core}
+ \chi'\le F+P_b+3\big((b-1)R_b+P_b\big).
+\end{equation}
+\item[\textup{(iii)}] Taking \(m\ge1\) triples with private third
+points on each edge of a triangle gives
+\((C_1,C_2,C_3)=(2m,m,1)\) and \(F=\chi'=\clist=3m\).
+For every \(D\ge3\) there is a simple triple system with
+\[
+ (C_1,C_2,C_3)=(D,D-2,1),\qquad F=D,\qquad \chi'=D+1 .
+\]
+\end{enumerate}
+\end{theorem}
+
+The second example in (iii) rules out a uniform \(o(1)\) error above
+\(F\). Whether the worst ordinary excess on simple triples is bounded
+by an absolute constant or grows without bound remains open.
+The proof of (ii) uses a more general observation. On \(p\) fixed
+supports, arbitrary positive integral multiplicities give
+\(\chi'\le F+p\) (Lemma~\ref{lem:support}). A linear excess therefore
+requires a growing family of supports.
+
+\subsection{Relation to earlier bounds}
+
+For fixed uniformity and \(C_2=o(D)\), Pippenger and Spencer
+\cite{PS} proved the asymptotic ordinary bound \((1+o(1))D\) under
+near-regularity. Kahn \cite{Kahn96l} proved the list bound for bounded
+rank without near-regularity. For the role of the higher codegrees in
+quantitative nibble estimates see Gould and Kelly \cite[Theorem~1.7]{GK}
+and, for a broader account of the method, \cite{survey}.
+At large pair codegrees, bounds in terms of the maximum intersection
+of two edges address a different extremal question. See Frederickson,
+Hao and Kelly \cite{FHK} and the Alon--Kim bound in Qiao, Lu and
+Song \cite[Theorem~1.5]{QLS}. For simple triples the latter gives
+\((3/2+o(1))D\) for the ordinary index. The triangle example attains
+the leading coefficient, whereas on instances with \(F=D\) this
+estimate allows a linear excess over \(F\).
+
+The qualitative split in Corollary~\ref{cor:split} already follows
+from our earlier papers \cite{PWpower,PWgap}. The first treats
+triples as a special case of a bounded-triple-codegree argument. The
+second constructs triples with multiplicities. Appending fresh points
+separately to each copy makes the latter examples simple in all
+higher uniformities. The direct extension at uniformity four also
+appears in \cite[Theorem~2]{PWphase}. More generally,
+\cite[Corollary~3]{PWphase} shows that for simple \(4\)-uniform
+hypergraphs the worst excess of either index over \(F\) is \(o(D)\)
+exactly when \(C_3=o(D)\), with \(C_3\) prescribed or bounded above.
+The examples here have \(C_3=D\).
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{.255\linewidth}p{.33\linewidth}p{.35\linewidth}@{}}
+\toprule
+Result & Class & Comparison with \(F\)\\
+\midrule
+Peng--Wu \cite{PWpower} & Simple triples & \(\clist-F=O(D^{510/511})\)\\
+Theorem~\ref{thm:A} & Simple triples & \(\clist-F=O(D^{71/72})\)\\
+\addlinespace
+Peng--Wu \cite{PWgap} & Repeated triples, \(D=3q\), \(q\ge2\)
+ & \(\chi'-F\ge D/247737603\)\\
+Private extension & Simple \(k\ge4\), same \(D\) & Same excess\\
+Peng--Wu \cite{PWphase} & Simple \(k=4\), \(C_3=t\)
+ & Worst list excess \(\displaystyle O\big(D(t/D)^{1/512}\big)\)\\
+Theorem~\ref{thm:B} & Simple regular \(k\ge4\), all \(D\ge3\)
+ & \(\chi'-F\ge D/17945\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We give both arguments in full. Sections~\ref{sec:common}--\ref{sec:exact}
+start from the tests and shifted Petersen graphs of \cite{PWgap}.
+Short trees with five comparison permutations allow us to count errors
+over the whole palette. The two-edge defect of a partially colored
+Petersen graph then yields a gain by a factor greater than \(10^4\),
+since \(247737603>10^4\cdot17945\). Neither the constants nor the
+sizes of the constructions are asserted to be optimal.
+
+Sections~\ref{sec:tools}--\ref{sec:nibble} specialize the mixing and
+freezing method of \cite{PWpower}, with the pair selection and isolated
+marks related to \cite{PWphase}. Two features of triples determine
+the exponents. A triple has at most one assigned pair, so we may
+delay all singleton updates. Two singleton blocks can occur together
+only in a triple of singletons, giving a deterministic bound on their
+joint weight whatever happens at the third vertex. We finish with the
+boundary results in Section~\ref{sec:boundary} and describe the scope
+of the finite calculations in Section~\ref{sec:finite}.
+
+\section{Repeated triples, coordinate tests and the earlier bound}
+\label{sec:common}
+
+We first work with repeated triples. The point of the construction is
+to make the colors that are free at distant vertices consistent with
+one another. Local degree counts alone cannot do this. Two vertices
+each using \(b\) colors of a \(2b\)-palette can have anywhere from
+zero to \(b\) free colors in common.
+
+\begin{lemma}[Private padding]\label{lem:pad}
+Given nonempty supports of sizes at most three and \(k\ge4\), adjoin
+\(k-|e|\) new points to each labeled job \(e\), all these new points
+distinct. The resulting \(k\)-uniform system is simple and has the
+same matching polytope in label coordinates, the same three indices
+and the same maximum degree. For a nonempty system of triples it
+has the original \(C_1,C_2,C_3\) and \(C_j=1\) for \(4\le j\le k\).
+\end{lemma}
+\begin{proof}
+Every job has a point distinguishing it from every other job.
+The intersections between different jobs are unchanged. This proves
+the identity of matching indicators, and also the equivalence of
+colorability for every transported list assignment. Degrees of old
+sets are unchanged, while any set involving a new point occurs at
+most once. A nonempty system of triples already has \(C_j\ge1\)
+for \(j\le3\), and a padded edge witnesses each remaining maximum.
+\end{proof}
+
+The extension per support in \cite{PWgap} gives all copies of the
+same triple the same new points. It retains repetitions and yields
+\(C_1=\cdots=C_k=D\) there. The distinction in
+Lemma~\ref{lem:pad} is that the new points belong to individual
+labels.
+
+\subsection{Coordinates and tests}
+
+Write \(D=3q+r\), \(q\ge1\), \(0\le r\le2\). Call the coordinates
+of \([q]=\{1,\ldots,q\}\) \emph{modes}. Put
+\[
+ d_1=3+r,\qquad d_i=3\quad(i>1),\qquad
+ m(A)=\sum_{i\in A}d_i,\qquad M=4^q .
+\]
+Thus \(m([q])=D\). A variable with truth set \(A\subseteq[q]\)
+has positive and negative occurrences. We realize each occurrence
+as a node with at most three incidence positions. At a positive
+node put \(m(A)\) jobs on its support, and at a negative node put
+\(D-m(A)\). Multiplicity zero contributes no job. At coordinate
+\(i\) precisely the sign whose literal is true at \(i\) is selected.
+
+A \emph{link} uses one fresh vertex at two nodes of opposite signs
+for the same variable, or more generally with complementary truth
+sets. Its degree is \(D\). A position available for a further
+incidence is a \emph{port}. A row of literals uses one fresh vertex
+at the indicated ports. If the truth sets of the literals partition
+\([q]\), the row vertex also has degree \(D\). All points introduced
+for different links and rows are distinct, even when the same nodes
+are joined several times.
+
+Introduce variables \(X_A\) of truth set \(A\) for all \(A\subseteq[q]\).
+A word \(w=(A,B)\) records the two membership bits at each coordinate.
+Its four cells are represented by variables \(Y_{ab}\), local to
+the word, with truth sets the positions having symbol \(ab\). Write
+\(C=C(w)=A\cap B\). Each of the following rows is a partition and
+is interpreted as requiring exactly one true literal.
+\begin{equation}\label{eq:rows}
+\begin{array}{c@{\qquad}llll}
+ (0)&Y_{00}&Y_{01}&Y_{10}&Y_{11}\\
+ (1)&Y_{10}&Y_{11}&\neg X_A\\
+ (2)&Y_{01}&Y_{11}&\neg X_B\\
+ (3)&Y_{01}&Y_{10}&\neg X_{A\symd B}\\
+ (4)&Y_{11}&\neg X_C
+\end{array}
+\end{equation}
+The construction of \cite{PWgap} uses all five rows. Rows (1)--(4)
+suffice. Indeed, for input bits \(a=X_A\), \(b=X_B\) the first
+two of these give \(Y_{10}+Y_{11}=a\),
+\(Y_{01}+Y_{11}=b\). If either input is zero then \(Y_{11}=0\).
+If both are one then \(Y_{11}=0\) would force
+\(Y_{10}+Y_{01}=2\), contrary to (3). Hence \(Y_{11}=ab\), and
+\(Y_{10}+Y_{01}=a+b-2ab\). In particular, a consistent reading
+\(f(A)=X_A\) satisfies
+\begin{equation}\label{eq:word}
+ f(A\symd B)=f(A)\oplus f(B),\qquad f(C)=f(A)f(B)
+\end{equation}
+on every passing word, where \(\oplus\) denotes addition modulo two.
+
+\begin{lemma}[Stability of the two tests]\label{lem:BLR}
+Suppose \(f:2^{[q]}\to\bits\) satisfies \eqref{eq:word} except on at
+most \(\delta M\) words. For independent uniform \(A,B\) there is
+a parity \(g(A)=|A\cap S|\bmod 2\) such that
+\begin{equation}\label{eq:parity}
+ \Pr(f(A)\ne g(A))\le\delta,\qquad
+ \Pr(f(C)\ne g(A)g(B))\le3\delta .
+\end{equation}
+If \(|S|\ge2\), then \(\delta\ge1/24\).
+\end{lemma}
+\begin{proof}
+We use the Fourier argument for the Blum--Luby--Rubinfeld test
+\cite{BLR}. Set \(u(A)=(-1)^{f(A)}\),
+\(\psi_S(A)=(-1)^{|A\cap S|}\) and
+\(\widehat u(S)=\E_A u(A)\psi_S(A)\). For two different sets
+\(S,T\), toggling any element of \(S\symd T\) reverses the sign of
+\(\psi_S\psi_T\). The characters are orthonormal and there are
+\(2^q\) of them, the dimension of the function space. Expanding
+\(u\) gives \(\sum_S\widehat u(S)^2=\E u^2=1\). Since
+\(\psi_T(A\symd B)=\psi_T(A)\psi_T(B)\), independence gives
+\begin{align*}
+ 1-2\delta
+ &\le \E u(A)u(B)u(A\symd B)\\
+ &=\sum_{R,S,T}\widehat u(R)\widehat u(S)\widehat u(T)
+     \E_A(\psi_R\psi_T)\E_B(\psi_S\psi_T)\\
+ &=\sum_T\widehat u(T)^3
+ \le \max_T\widehat u(T).
+\end{align*}
+For a maximizing \(S\), the correlation equals
+\(1-2\Pr(f(A)\ne g(A))\). This proves the first bound. Excluding
+the product-test failures and the two input errors proves the second.
+
+The law of \(C\) is biased. To exploit it, fix two positions of \(S\)
+and expose all other symbols. With probability \(9/16\) neither
+position lies in \(C\). Conditional on this event, \(C\) is determined
+and the remaining symbols are independent uniform elements of
+\(\{00,01,10\}\). Their bitwise sum modulo two has counts
+\(3,2,2,2\) at \(00,01,10,11\) among the nine pairs. The three equal
+pairs give zero and each unequal pair has two orders. Translation
+by the exposed parity bits gives the distribution of \((g(A),g(B))\).
+Its mass at \(11\) is either \(2/9\) or \(3/9\), so the product
+disagrees with either fixed bit with probability at least \(2/9\).
+Consequently \(3\delta\ge(9/16)(2/9)=1/8\).
+\end{proof}
+
+\subsection{The cost of a missing color}
+
+Let \(P(d)\), for any integer \(d\ge3\), have the two cycles with
+edges \(u_j u_{j+1}\), \(v_jv_{j+2}\) and \(d-2\) layers of spokes
+\(u_jv_j\), with indices in \(\mathbb Z_5\). Thus \(P(3)\) is the
+Petersen graph. We need a bound for a palette shared by many copies
+even when some copies are assigned too many colors.
+
+\begin{lemma}[Petersen defect]\label{lem:P}
+The graph \(P(d)\) is \(d\)-regular on ten vertices, with
+\(F(P(d))=d\) and \(\chi'(P(d))=d+1\). Its jobs are covered twice
+by \(2d\) perfect matchings. In any proper coloring, at least
+\begin{equation}\label{eq:defect}
+                         2(d+1-b)
+\end{equation}
+edges have colors outside any specified set of \(b\) colors.
+\end{lemma}
+\begin{proof}
+A perfect matching of \(P(3)\) uses an odd number of spokes, by
+counting the outer vertices left to match in pairs. Three spokes
+would leave two indices adjacent in both cycles, impossible since
+their difference would have to be both \(\pm1\) and \(\pm2\)
+modulo five. There is one all-spoke matching. Each single spoke
+leaves two paths on four vertices, each with a unique perfect
+matching. These are all six matchings. Each spoke occurs twice.
+Each cycle contributes two edges to each of the five single-spoke
+matchings, so rotation gives two occurrences of every cycle edge.
+
+Use the six matchings on the first layer and include twice the
+matching of each additional layer. This gives \(6+2(d-3)=2d\)
+columns covering every edge twice. Weights \(1/2\) give \(F=d\)
+by the degree bound. In a \(d\)-coloring every class would cover
+all vertices. Project parallel spokes to the first layer and let
+\(a_j\) count the classes having exactly one spoke, at \(j\).
+The outer edge \(u_j u_{j+1}\) belongs to the single-spoke matchings
+with spoke at \(j-1\) or \(j-3\), by pairing consecutive vertices
+of the remaining path. Hence
+\[
+                       a_{j-1}+a_{j-3}=1 \qquad(j\in\mathbb Z_5).
+\]
+Moving by two repeatedly gives five alternations between \(a\) and
+\(1-a\) before returning to \(a\), which forces all \(a_j=1/2\).
+This contradicts integrality. Giving each spoke layer a separate
+color and using three further colors in cyclic order \(1,2,1,2,3\)
+on both cycles proves the upper bound.
+
+When \(b<d\), at least \(5d-5b\) edges lie outside the specified
+colors, since a matching has size at most five. With \(d-b\ge1\)
+this is at least \(2(d+1-b)\). For \(b=d\), zero exceptions have
+just been excluded. With one exception, remove that edge. Only its
+two ends miss a color, one each. Each color misses an even number
+of the ten vertices, so both ends miss the same color. Restoring
+the edge in this color is impossible by the preceding argument.
+For \(b\ge d+1\) the asserted bound is nonpositive.
+\end{proof}
+
+The defect at \(b=d\) is attained. Delete one edge from each cycle,
+use the spoke colors and alternate the last two colors on the two
+paths. The two deleted edges can share one extra color.
+
+\subsection{Placing the copies and coloring fractionally}
+\label{subsec:placement}
+
+Encode \(11,00,01,10\), in that order, by \(0,1,2,3\) in
+\(\mathbb Z_4\). Thus \(C(w)\) is the zero set of the encoded word.
+Call the ten vertices of \(P(3)\) roles. Give them a proper
+\(\mathbb Z_4\)-coloring \(\lambda\) by choosing the least available
+residue in order \(u_0,\ldots,u_4,v_0,\ldots,v_4\). There are at
+most three forbidden residues at each choice. For each role \(x\)
+and word \(w\) create an endpoint \((x,w)\), with a port of a negative
+occurrence of \(X_{C(w)}\). The two realizations of the ports are
+given below.
+
+For mode \(i\) and a string \(z\in\mathbb Z_4^{[q]\setminus\{i\}}\),
+place one \(P(d_i)\) at the endpoints \((x,w_x)\), where
+\begin{equation}\label{eq:placement}
+ w_x(i)=0,\qquad w_x(j)=z(j)+\lambda(x)\pmod4\quad(j\ne i).
+\end{equation}
+Call its labeled edges \emph{light jobs}. At fixed \(i\), the
+endpoint \((x,w)\) occurs exactly when \(i\in C(w)\), and subtracting
+\(\lambda(x)\) recovers the unique \(z\). Thus the \(4^{q-1}=M/4\)
+copies of that mode are vertex-disjoint. Moreover, for adjacent
+roles \(x,y\) the two shifts differ. No position other than \(i\)
+can vanish in both words, so
+\begin{equation}\label{eq:intersection}
+                          C(w_x)\cap C(w_y)=\{i\}.
+\end{equation}
+The light degree of \((x,w)\) is \(m(C(w))\). The negative port
+contributes the complementary degree \(D-m(C(w))\).
+
+Complete every node to three positions with new vertices private to
+that node, shared by its labels. Give each light job a private third
+vertex of its own. All node degrees at private points are at most
+\(D\). The links, rows and endpoints, called \emph{designated
+vertices}, all have degree \(D\).
+
+\begin{proposition}[Canonical colorings]\label{prop:canonical}
+For either realization of the ports below, the resulting triple
+system has \(F=D\) and \(\chi'\le D+q\).
+\end{proposition}
+\begin{proof}
+In mode \(i\) select every node whose literal is true there. One
+label at each such node covers every link and row exactly once,
+by complementarity and the partition rule. The free endpoints
+are precisely those with \(i\in C(w)\). At these endpoints use
+the \(2d_i\) matchings of Lemma~\ref{lem:P}, in the same order on
+all copies of the mode. At each node partition its labels among
+its selecting modes, with \(d_i\) labels for each such \(i\). Their
+total equals the multiplicity by definition. In the \(2d_i\)
+columns use each of these \(d_i\) labels twice, one per column.
+The \(2\sum_i d_i=2D\) columns are matchings covering each job twice.
+With weight \(1/2\) per column this is optimal by a designated star.
+
+For an ordinary coloring give each mode a disjoint palette of
+\(d_i+1\) colors. At each selected node assign its \(d_i\) labels
+bijectively to the first \(d_i\) colors. Use the coloring of
+Lemma~\ref{lem:P} on the copies. The same endpoint calculation
+proves compatibility. The total palette size is \(D+q\).
+\end{proof}
+
+\subsection{The sixteen-permutation construction}\label{subsec:old}
+
+We derive the earlier constant of \cite{PWgap} to isolate the two
+losses in the argument. Here \(D=3q\) and \(q\ge2\). A tuple of
+permutations on \(n\) indices has the \emph{escape property} if
+every \(U\) of size \(1\le u\le n/2\) has at least \(u\) outgoing
+arcs \(j\mapsto\pi_a(j)\) with \(j\in U\), \(\pi_a(j)\notin U\).
+We count arcs with their labels, including multiplicities.
+
+Sixteen independent uniform permutations have this property with
+positive probability. Failure for fixed \(U\) forces at least
+\(15u\) of the \(16u\) images into \(U\). Within one permutation
+the probability for \(a\) specified images is at most
+\(\prod_{j=0}^{a-1}(u-j)/(n-j)\le(u/n)^a\) for \(a\le u\).
+The union bound at size \(u\) is at most
+\[
+ \binom nu\binom{16u}u (u/n)^{15u}
+       \le \big[144(u/n)^{14}\big]^u .
+\]
+Indeed \(\binom Nu(u/N)^u\le(1+u/N)^N\le e^u<3^u\),
+applied at \(N=n,16u\), and \(e<3\) follows by summing the
+exponential series using \(j!\ge2^{j-1}\) for \(j\ge1\), strictly
+for \(j\ge3\). The sum is bounded by the geometric series starting
+at \(144/2^{14}<1/2\), hence is less than one. For \(n=1\) there
+is no cut to test.
+
+Use all five rows in \eqref{eq:rows}, with distinct ports for every
+occurrence, including occurrences of the local cell variables.
+For each variable with \(n\) ports choose such a tuple. Give each
+port \(j\) a cycle of nodes
+\[
+                P_0,N_0,P_1,N_1,\ldots,P_{16},N_{16}
+\]
+with the indicated positive and negative signs, linking consecutive
+nodes cyclically. For \(1\le a\le16\) link \(P_a\) of cycle \(j\)
+to \(N_a\) of cycle \(\pi_a(j)\). Each link is a separate point.
+Use the free position of the required sign at index zero for the
+port. There are \(4+3+3+3+2=15\) row ports and ten endpoint ports
+per word. Counting \(34+16=50\) links per port on average gives
+\[
+             50\cdot25M+5M+10M=1265M
+\]
+designated vertices. A negative node for \(X_\varnothing\) has
+multiplicity \(D\), so \(C_2=C_3=D\).
+
+Fix a matching. Write a one at each node it uses and zero elsewhere,
+and let \(h_0\) count the missed designated vertices. For a variable
+with \(a\) missed cycle links and \(b\) missed permutation links,
+at most \(a\) cycles fail to alternate. Read the common positive
+bit on alternating cycles and arbitrary bits on the others.
+Decode by majority, breaking ties in favor of zero. At least as
+many arcs leave the minority as its size. At most \(32a\) arcs
+touch a defective cycle. On any remaining crossing arc the positive
+bit at its tail equals the negative bit at its head. They cannot
+both be one, so the link is missed. The minority size is at most
+\(b+32a\). Allowing for all defective cycles gives at most \(b+33a\)
+ports disagreeing with their decoded literals.
+
+Summed over variables, there are at most \(33h_0\) wrong ports.
+A word failing \eqref{eq:word} must have a missed row or a wrong
+row port. Both types of witness belong to individual words, giving
+a failure fraction \(\delta\) with \(\delta M\le34h_0\).
+If \(\delta<1/24\), Lemma~\ref{lem:BLR} gives the zero parity or
+one coordinate. Assign the matching this coordinate, arbitrarily
+for the zero parity. In either case \(g(C)=g(A)g(B)\). Mark endpoints
+with a wrong port or with \(f(C)\ne g(C)\). Their number is at most
+\[
+                    33h_0+30\delta M\le1053h_0 .
+\]
+At an unmarked endpoint used by a light job the negative node is
+unused, giving \(g(C)=1\). For two such ends, \eqref{eq:intersection}
+forces the assigned coordinate to be the job's mode, and excludes
+zero parity. Each mark pays for at most one matching edge. When
+\(\delta\ge1/24\), assign any coordinate. Then \(M\le816h_0\),
+and the matching uses at most \(10M/2=5M\le4080h_0\) light jobs.
+Thus in all cases at most \(4080h_0\) light jobs have a different
+mode from that assigned to the matching.
+
+Apply this to the color classes of a \((3q+t)\)-coloring. At most
+\((3q+t)/4\) modes receive four or more colors. Each other mode
+needs at least one edge colored from outside its assigned colors in
+each copy by Lemma~\ref{lem:P}. Each designated vertex misses exactly
+\(t\) colors, so
+\[
+ \left(q-\frac{3q+t}{4}\right)\frac M4\le4080\cdot1265Mt .
+\]
+Equivalently \(q\le(1+16\cdot4080\cdot1265)t=82579201t\).
+As \(D=3q\), the excess is at least \(D/247737603\), also after
+private padding. The next two sections replace the sum of all missed
+vertices by a direct estimate on color sets and use the full defect
+in \eqref{eq:defect}.
+
+\section{Five permutations and short trees}\label{sec:five}
+
+Compare the colors used at the positive end of a link with the colors
+absent at the negative end. The former set is contained in the latter,
+and in a \((D+t)\)-coloring the difference has size exactly \(t\).
+A short path therefore controls all colors at once. We first reduce
+the number of comparisons needed at each occurrence.
+
+\begin{lemma}[Five permutations]\label{lem:five}
+For every \(n\ge1\) there are five permutations of \(n\) indices
+with the escape property.
+\end{lemma}
+\begin{proof}
+For fixed \(U\) with \(|U|=u\), the five independent uniform images
+of \(U\) are uniform \(u\)-sets. Exactly \(k\) exits require a total
+of \(k\) deletions from the five labeled copies of \(U\) and \(k\)
+additions from their respective complements. Dropping the requirement
+that these numbers agree in each copy and summing over \(U\), the
+probability of a failure of size \(u\) is at most
+\begin{equation}\label{eq:union}
+ \sum_{k=0}^{u-1}
+ \frac{\binom{5u}{k}\binom{5(n-u)}{k}}{\binom nu^4}.
+\end{equation}
+Here one of the five denominator factors cancels the choice of \(U\).
+
+For \(n\ge2u\) each summand decreases weakly with \(n\). In fact,
+writing \(x=u/(n+1)\), the ratio for \(n+1\) versus \(n\) is
+\begin{align*}
+ (1-x)^4\prod_{j=1}^5\left(1-\frac{k}{5(n-u)+j}\right)^{-1}
+ &\le (1-x)^4\left(1-\frac{u}{5(n-u)+1}\right)^{-5}\\
+ &\le (1-x)^4(1-x/2)^{-5}\le1 .
+\end{align*}
+We used \(5(n-u)+1-2(n+1)=3n-5u-1\ge u-1\)
+and \(1-x\le(1-x/2)^2\).
+
+Denote \eqref{eq:union} at \(n=2u\) by \(A_u\). The first seven
+values are given as quotients in the table. The last column bounds
+\(1000 A_u\) strictly from above.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(u\)&\(\sum_{k=0}^{u-1}\binom{5u}{k}^2\)&\(\binom{2u}u^4\)& Bound\\
+\midrule
+1 & 1 & 16 & 63\\
+2 & 101 & 1296 & 78\\
+3 & 11251 & 160000 & 71\\
+4 & 1336101 & 24010000 & 56\\
+5 & 165403126 & 4032758016 & 42\\
+6 & 21075667787 & 728933458176 & 29\\
+7 & 2742819082900 & 138735983333376 & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+Going backwards from \(\binom{5u}u\), consecutive coefficients
+have ratio \(k/(5u-k+1)\le1/4\) for \(1\le k\le u\).
+Summing the squared ratios from \(16^{-1}\) onwards gives
+\[
+ A_u\le B_u=\frac{\binom{5u}u^2}{15\binom{2u}u^4},\qquad
+ B_8=\frac{76904685^2}{15\cdot12870^4}<\frac1{50}.
+\]
+The ratio of successive numerator binomials is
+\(5\prod_{j=1}^4(5u+j)/(4u+j)\le5^5/4^4\), and that of the
+central binomials is \(4-2/(u+1)\ge34/9\) for \(u\ge8\).
+Consequently
+\[
+ \frac{B_{u+1}}{B_u}\le
+ \left(\frac{5^5}{4^4}\right)^2\left(\frac9{34}\right)^4
+ <\frac34 .
+\]
+The total failure probability is less than
+\(359/1000+4/50<1\). The assertion for \(n=1\) is vacuous.
+\end{proof}
+
+\subsection{Choosing the permutations}
+
+Number occurrences of a variable in lexicographic word order, then
+row and port order, using a separate index for each occurrence and
+placing endpoints last within the word in role order. Use residues
+starting at zero. For either tuple size one may enumerate tuples
+lexicographically and take the first passing all cut tests. To specify
+the finite examples of Section~\ref{sec:finite}, first try the five
+cyclic shifts with the following offsets, using \((1,2,3,4,5)\)
+at all other sizes.
+\[
+ \begin{array}{c|cccc}
+ n &25&27&33&51\\ \hline
+ \text{offsets}&(1,2,3,4,7)&(1,2,3,4,8)&(1,2,3,4,11)&
+ (1,2,3,6,19)
+ \end{array}
+\]
+For sixteen permutations first try \(j\mapsto17j+a\bmod n\),
+\(0\le a<16\). Accept a proposed tuple only if all maps are
+permutations and the escape property holds. The existence proofs
+guarantee termination of the fallback enumeration.
+
+\subsection{Four roots per word}
+
+From now on use rows (1)--(4) of \eqref{eq:rows}, with one negative
+root \(R\) for the \(X\)-occurrence in each row. There are \(4M\)
+roots. For every root construct a tree with a fresh link on each
+parent-child adjacency, all nodes representing the same variable.
+\begin{enumerate}
+\item The root has two positive children, each with two negative
+children. Number the four negative grandchildren \(1,2,3,4\) in
+this order.
+\item Each of \(1,2,3\) has one positive child. These bottom three
+nodes have two vacant positions each. Use the first five vacancies
+in order for outgoing comparisons.
+\item The negative grandchildren \(1,2,3\) each have one free
+position, and \(4\) has two. Use these five positions in order
+for incoming comparisons.
+\end{enumerate}
+For each variable separately, link outgoing position \(a\) of tree
+\(j\) to incoming position \(a\) of tree \(\pi_a(j)\), using
+Lemma~\ref{lem:five}. This gives nine tree links per root and five
+outgoing links. Every node uses at most three positions, including
+the port of the root. Fixed points and repeated comparisons cause
+no identification of link vertices.
+
+\begin{lemma}[Root errors]\label{lem:roots}
+In a coloring with palette \(\mathcal P\) of size \(D+t\), read a
+one for color \(c\) at a negative root when \(c\) is absent there.
+Decode \(f_c(A)\) by majority among the roots of \(X_A\), with zero
+in a tie. There are at most \(60Mt\) disagreements between root
+readings and decoded bits, summed over all roots and colors.
+\end{lemma}
+\begin{proof}
+Associate to a positive node its set of used colors, and to a negative
+node its set of absent colors. At each link the two used palettes
+are disjoint and have sizes summing to \(D\). Thus the associated
+sets are nested with symmetric difference \(t\). For one variable
+write \(V_j\) for the set associated to root \(j\). A comparison
+passes down three links, across one and back up two, giving
+\[
+                 |V_j\symd V_{\pi_a(j)}|\le6t .
+\]
+For each color the minority, of size \(b_c\le n/2\), has at least
+\(b_c\) outgoing arcs and just as many incoming arcs, since each
+permutation preserves cardinality. Each crossing contributes one
+to the difference for that color. Hence
+\[
+       2\sum_{c\in\mathcal P} b_c
+       \le \sum_{j=0}^{n-1}\sum_{a=1}^5 |V_j\symd V_{\pi_a(j)}|
+       \le 30nt ,
+\]
+so the number of errors is at most \(15nt\) for this variable.
+Summing over all \(4M\) roots gives \(60Mt\).
+\end{proof}
+
+\section{From the word tests to a linear excess}\label{sec:count}
+
+\subsection{Connecting the endpoints}
+
+For each word take one positive node for each of \(Y_{10},Y_{01},Y_{11}\),
+with its cell multiplicity. In rows (1)--(3) use the displayed ports
+in \eqref{eq:rows} together with the corresponding negative roots.
+Each of the three cell nodes has now used two positions. There is
+no \(Y_{00}\) node. To transmit the last test also to the endpoints,
+replace row (4) by three links
+\begin{equation}\label{eq:path}
+               R_C\;-\;P_0\;-\;N_1\;-\;Y_{11},
+\end{equation}
+where \(R_C\) is the fourth negative root. The added nodes are local
+occurrences with underlying truth set \(C\) and signs as indicated.
+The last link is valid because \(Y_{11}\) has truth set \(C\).
+
+Give \(P_0\) a second negative child \(N_2\). Link \(N_1\) to
+\(P_1\) and \(N_2\) to \(P_2,P_3\). Give each of \(P_1,P_2,P_3\)
+two negative leaf children. The six leaves offer twelve positions.
+Use the first ten in child order and then position order for the
+endpoints in role order. Thus every used leaf is four links from
+\(R_C\). The nodes \(P_0,N_1,N_2,P_1,P_2,P_3\) each have three
+links, and \(Y_{11}\) uses its last position in \eqref{eq:path}.
+Complete all unused positions as in Section~\ref{subsec:placement}.
+
+This finishes the incidence description. The last test uses
+\(3+1+1+2+6=13\) links per word. There are
+\[
+              \big(4(9+5)+3+13+10\big)M=82M
+\]
+designated vertices. Proposition~\ref{prop:canonical} gives
+\(F=D\) and \(\chi'\le D+q\). A negative root of \(X_\varnothing\)
+witnesses \(C_2=C_3=D\).
+
+\subsection{Counting over the palette}
+
+Fix a proper coloring with \(D+t\) colors. For color \(c\) call a
+word \emph{dirty} if some one of its four roots disagrees with its
+decoded bit, or if \(c\) misses a vertex of rows (1)--(3) or one
+of the three links in \eqref{eq:path}. Let \(\delta_c\) be the
+fraction of dirty words. Each of the six indicated vertices misses
+exactly \(t\) colors. Lemma~\ref{lem:roots} gives
+\begin{equation}\label{eq:dirty}
+                   \sum_c\delta_c M\le60Mt+6Mt=66Mt .
+\end{equation}
+On any other word the first three rows hold. Each covered link
+transmits the positive use bit as the negative absence bit, so
+\eqref{eq:path} transmits the absence at \(R_C\) to the use at
+\(Y_{11}\). Thus row (4) holds as well.
+
+For each \(c\) take \(g_c\) from Lemma~\ref{lem:BLR} applied to
+\(f_c\) with error bound \(\delta_c\). Outside at most \(3\delta_c M\)
+words the actual absence bit at \(R_C\) equals \(g_c(A)g_c(B)\).
+Indeed, exclude the dirty words and those on which either uniform
+input is misread by the parity. Each exclusion costs at most
+\(\delta_c M\). This step needs the actual fourth root. The
+intersection \(C\) is nonuniform, so a bound averaged over all
+roots need not hold separately in the fourth row.
+
+At an endpoint let \(V\) and \(W\) be the absent sets of its root
+\(R_C\) and leaf, respectively. The four links give
+\(|W\symd V|\le4t\). Both negative nodes have multiplicity
+\(D-m(C)\), whence \(|W|=|V|\) and \(|W\setminus V|\le2t\).
+Only this direction matters. Every light job of color \(c\) forces
+\(c\) to be absent at both of its leaves. Let \(l_c\) count endpoints
+where \(c\in W\setminus V\). We have
+\begin{equation}\label{eq:leaf}
+                              \sum_c l_c\le20Mt .
+\end{equation}
+
+\begin{proposition}\label{prop:charge}
+One can assign a single mode to every color so that at most \(2990Mt\)
+light jobs have mode different from that assigned to their color.
+\end{proposition}
+\begin{proof}
+Fix \(c\). When \(g_c\) is a coordinate, assign that coordinate, and
+when it is zero assign any coordinate. Outside the exceptional words
+and the \(l_c\) discrepancies, a light endpoint of color \(c\)
+requires \(g_c(A)g_c(B)=1\). This excludes zero parity and puts
+the assigned coordinate in \(C\) otherwise. By \eqref{eq:intersection}
+both endpoints satisfying this requirement force the correct mode.
+The light edges of color \(c\) are disjoint, so at most
+\(10\cdot3\delta_c M+l_c\) can have another mode.
+
+If \(g_c\) uses at least two coordinates, assign any mode. A nonzero
+parity is fair by toggling one of its coordinates, and \(A,B\) are
+independent. Thus \(g_c(A)g_c(B)=1\) on precisely \(M/4\) words.
+Counting all possible endpoints and dividing by two bounds the
+total number of light edges of that color by
+\[
+ \frac{10(M/4+3\delta_c M)+l_c}{2}
+ \le45\delta_c M+l_c .
+\]
+Here \(\delta_c\ge1/24\) by Lemma~\ref{lem:BLR}, giving
+\(5/4\le30\delta_c\). The last bound works in both cases. Summing
+by \eqref{eq:dirty} and \eqref{eq:leaf} gives
+\((45\cdot66+20)Mt=2990Mt\).
+\end{proof}
+
+Let \(b_i\) count the colors assigned to mode \(i\), so
+\(\sum_i b_i=D+t\). Lemma~\ref{lem:P} forces at least
+\(2(d_i+1-b_i)\) exceptions in every copy of that mode. We may
+sum these inequalities even when some right sides are negative.
+It follows that
+\begin{equation}\label{eq:5981}
+ \frac M2(q-t)
+   =\frac M4\sum_i2(d_i+1-b_i)\le2990Mt,
+ \qquad q\le5981t .
+\end{equation}
+In particular \(t\ge\lceil q/5981\rceil\ge1\) and
+\(D=3q+r\le17943t+2\le17945t\). When \(r=0\) we have
+\(D\le17943t\). Lemma~\ref{lem:pad} now gives
+\eqref{eq:profile} and \eqref{eq:gap} in every uniformity \(k\ge4\).
+
+\section{Regular simple realizations}\label{sec:regular}
+
+Private padding leaves many points of degree one. To fill the
+deficits we use parallel classes of transversals. The classes over
+one point will have precisely the color choices left unused there
+by a common coloring of all layers.
+
+\begin{proposition}\label{prop:regular}
+Let a nonempty collection of jobs of sizes at most three have maximum
+degree \(D\), with isolated points removed. For every \(k\ge4\) it
+admits a simple \(D\)-regular \(k\)-uniform realization with the
+same \(F\) and \(\chi'\) and the same maximum codegrees of orders
+\(2,\ldots,k\) as its private padding.
+\end{proposition}
+\begin{proof}
+Use distinct additional points \((e,j)\) for every label \(e\), and put
+\[
+ S_e=e\cup\{(e,j):1\le j\le k-|e|\},\quad
+ X=\bigcup_e S_e,\quad b_x=|\{e:x\in S_e\}|.
+\]
+Take the least prime \(p>\max\{k,D\}\). It exists since a prime
+factor of \(N!+1\) exceeds \(N\) for \(N\ge2\). On
+\(X\times\{0,\ldots,k-1\}\times\mathbb Z_p\) use the edges
+\begin{align}
+ E_{e,a,y}&=\{(x,a,y):x\in S_e\},
+       &&0\le a<k,\quad y\in\mathbb Z_p,\label{eq:layers}\\
+ L_{x,h,z}&=\{(x,a,z+ah):0\le a<k\},
+       &&0\le h<D-b_x,\quad z\in\mathbb Z_p .\label{eq:slopes}
+\end{align}
+A point \((x,a,y)\) occurs in \(b_x\) layer edges and one transversal
+per permitted slope \(h\), with \(z=y-ah\). Thus its degree is \(D\).
+Two transversals meeting twice have the same \(x\) and two common
+values of \(a\) with their respective ordinates. Subtracting the
+two equations determines the slope in the field, since \(k<p\).
+As \(D<p\), the integer slopes coincide, and then so do the
+intercepts. A transversal meets a layer edge at most once. Layer
+edges in a fixed layer are distinct by the private points, and
+different layers are disjoint. This proves simplicity. Every set
+of size at least two in a transversal has degree one, and all
+sets of size at least two in a layer edge retain their layer
+codegrees. Every maximum for the padded system occurs in a layer,
+which proves the codegree assertion.
+
+Restriction to one layer gives both lower bounds by
+Lemma~\ref{lem:pad}. Use the same optimal ordinary coloring of the
+padded system in every layer. At \(x\), precisely \(b_x\) colors are
+occupied, leaving at least \(D-b_x\) free. Assign different free
+colors to its slopes and use the assigned color for every intercept.
+For fixed \(x,h\) the transversals partition the fiber over \(x\).
+Fibers of different \(x\)'s are disjoint, proving properness.
+
+For the fractional extension, divide an optimal cover of the padded
+system by \(F\) to sample a matching, and use that matching in every
+layer. The events of using the \(b_x\) jobs at \(x\) are disjoint
+and each has probability \(1/F\). The whole fiber is therefore free
+with probability \(1-b_x/F\). For \(b_x<D\), conditional on this
+event, choose at most one slope, with probability \(1/(F-b_x)\)
+for each permitted slope and remaining probability assigned to no
+slope. This is feasible since
+\((D-b_x)/(F-b_x)\le1\). Include all intercepts of the chosen
+slope. No choice is needed at \(b_x=D\). Each transversal has
+probability
+\[
+                      (1-b_x/F)/(F-b_x)=1/F ,
+\]
+as does each layer edge. Multiplication of the distribution by \(F\)
+gives the desired fractional coloring.
+\end{proof}
+
+The new edges in \eqref{eq:slopes} have their own conflicts. The
+proof extends an ordinary coloring and a distribution on matchings.
+It gives neither an identification of the two matching polytopes
+nor an extension argument for arbitrary lists.
+
+\section{Prescribing the ordinary index}\label{sec:exact}
+
+It is useful to distinguish computing the index of a full example
+from finding a member of the family with a given index. Both can be
+done by finite integer operations. We first give the common test.
+
+Order the nonlight jobs first. Order light jobs by increasing mode
+and then lexicographically by \(z\) in \eqref{eq:placement}. Within
+a copy take outer edges, inner edges and then the successive spoke
+layers, each group in increasing index order. There are
+\(L=\sum_i5d_i M/4=5DM/4\) light jobs. Retain the first \(m\) of
+them and all nonlight jobs. Let \(G_m\) be the graph on retained
+labels joining intersecting jobs, with edge set \(E_m\). For
+\(U\subseteq E_m\), let \(\kappa_m(U)\) count the components on
+the full vertex set of \(G_m\) with edge set \(U\), including
+isolates. For an integer \(a\ge1\) put
+\begin{equation}\label{eq:B}
+             B_m(a)=\sum_{U\subseteq E_m}(-1)^{|U|}a^{\kappa_m(U)} .
+\end{equation}
+Forcing equality of the colors across each edge of \(U\) leaves
+one free choice per component. Inclusion-exclusion on these equality
+events proves that \(B_m(a)\) counts proper assignments of \(a\)
+available colors. The zeros on positive integers occur precisely
+below the chromatic index of the retained system. For either full
+construction we know \(D\le\chi'\le D+q\), so
+\begin{equation}\label{eq:full}
+              \chi'=D+\sum_{b=0}^{q-1}\ind_{\{B_L(D+b)=0\}} .
+\end{equation}
+This evaluation is unchanged under either realization of
+Sections~\ref{sec:common} and~\ref{sec:regular}. The sum
+\eqref{eq:B} can require exponentially many terms in the number
+of conflicts.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}\textup{(b), (c)}]
+In the five-permutation construction fix
+\(1\le j\le\lceil q/5981\rceil\) and choose
+\[
+                  m_*=\min\{m:B_m(D+j-1)=0\}.
+\]
+At \(m=0\) the node coloring in Proposition~\ref{prop:canonical}
+uses only \(D\) colors, omitting the extra color of each mode.
+At \(m=L\) the count vanishes by \eqref{eq:5981}. Thus \(m_*\)
+exists and is positive. A coloring of the preceding prefix with
+\(D+j-1\) colors extends by one new color on the next job.
+The zero at \(m_*\) gives the matching lower bound, hence
+\(\chi'=D+j\).
+
+The multiplicity-\(D\) root for \(X_\varnothing\) survives.
+Restricting the fractional cover to the prefix gives \(F\le D\),
+and the root gives equality as well as \(C_2=C_3=D\). Apply
+Lemma~\ref{lem:pad} for the simple examples. After removing isolated
+points, Proposition~\ref{prop:regular} applies both to these prefixes
+and to the full core of Section~\ref{sec:count}. This proves (c).
+\end{proof}
+
+The same prefix selection in Section~\ref{subsec:old} works for
+\(1\le j\le\lceil q/82579201\rceil\). Only the bounds for the full
+examples are needed to guarantee the existence of a first zero.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:B}\textup{(a)}]
+It remains to determine the full index for \(q=1,2\).
+For \(q=1\) the two bounds in \eqref{eq:gap} coincide. For \(q=2\)
+retain disjoint mode palettes of sizes \(d_i\) on the nodes and add
+just one common color. In each copy use \(d_i-2\) distinct mode
+colors on the spoke layers. On each cycle we can choose an edge
+whose endpoints both have zero set \(\{i\}\). Indeed, the roles
+with zero in the other position form one residue class of the
+proper role coloring, possibly empty. That class is independent,
+and its complement on a five-cycle must contain an edge, since
+otherwise the cycle would be bipartite.
+
+Use the common color on the two chosen edges and alternate the
+last two mode colors on the remaining paths. The common color is
+proper within each mode because the copies are disjoint and the
+two cycles in a copy are disjoint. Between modes the singleton zero
+sets prevent collisions. The node colors are compatible by the same
+free-endpoint property as in Proposition~\ref{prop:canonical}.
+Thus \(D+1\) colors suffice, and \eqref{eq:5981} rules out \(D\).
+The argument also gives \(D+1\) for the earlier construction at
+\(q=2\), using its own lower bound.
+\end{proof}
+
+For \(q\ge3\) we use the interval \eqref{eq:gap} and the exact
+finite expression \eqref{eq:full}. The prefix argument does not
+identify the full index with the lower endpoint of that interval.
+
+\section{Rounding for triples and probabilistic tools}\label{sec:tools}
+
+We turn to Theorem~\ref{thm:A}. A distribution on matchings with
+the right one-point marginals need not leave several specified
+vertices free together. For example, choose the one-edge matching
+\(uz\) or \(zv\) with equal probabilities. Each of \(u,v\) is free
+half the time, but they are never free together. Our method combines
+two matchings at a time, so that we can specify in advance which
+choices might depend on a common random trial. When such dependence
+arises within a triple, we keep the current factors of the affected
+choices and later allocate separate capacity to them.
+
+The restriction to pairs is important even for this local operation.
+The intersection graph between two matchings of pairs has maximum
+degree two. For two matchings of triples it can be any simple cubic
+bipartite graph. Take the edges of that graph as points and its
+vertex stars as triples. Each shore gives a matching, and the
+intersection graph recovers the original graph.
+
+All experiments below have finite support. At each stage we fix a
+successful outcome before specifying the next experiment. A trial
+set includes all independent inputs which might be read, determined
+before their values are sampled.
+
+\subsection{Three estimates}
+
+\begin{lemma}[Lov\'asz local lemma]\label{lem:LLL}
+Suppose each of finitely many bad events shares trials with at most
+\(L-1\) other events, \(L\ge1\), and each has probability at most
+\(1/(4L)\). There is positive probability of avoiding them all.
+\end{lemma}
+\begin{proof}
+Write \(x=1/(2L)\). We prove that the conditional probability of
+any event \(A\), given avoidance of any collection of other events,
+is at most \(x\). Induct on the size of the conditioning collection.
+The empty case holds. At size \(m\), the shorter bounds imply
+positivity of the conditioning event by the chain rule. Partition
+the collection into the nonneighbors \(I\) of \(A\) and the
+neighbors \(J\), and write \(E_S\) for avoidance of \(S\).
+The trials of \(A\) are disjoint from the union of those for \(I\),
+so \(\Pr(A\mid E_I)=\Pr(A)\). If \(J\ne\varnothing\), successive
+conditioning using the shorter bounds gives
+\(\Pr(E_J\mid E_I)\ge(1-x)^{|J|}\). This also holds for empty \(J\).
+Thus
+\[
+ \Pr(A\mid E_I\cap E_J)\le
+ \frac{\Pr(A)}{(1-x)^{L-1}}\le 2\Pr(A)\le x ,
+\]
+since \((1-x)^{L-1}\ge1-(L-1)x\ge1/2\). The chain rule now gives
+positive probability of simultaneous avoidance.
+\end{proof}
+
+\begin{lemma}[Independent sums]\label{lem:chernoff}
+Let \(Y\) be a sum of independent variables in \([0,A]\), \(A>0\),
+with mean \(\mu>0\). For \(v>0\),
+\begin{align}
+ \Pr(Y\ge\mu+v)&\le\exp\left(-\frac{v^2}{2A(\mu+v)}\right),
+       \label{eq:upper}\\
+ \Pr(Y\le\mu-v)&\le\exp\left(-\frac{v^2}{2A\mu}\right).
+       \label{eq:lower}
+\end{align}
+\end{lemma}
+\begin{proof}
+For real \(t\), convexity gives \(e^{tx}\le1+x(e^t-1)\) on
+\([0,1]\). Multiplication and \(1+y\le e^y\) yield
+\(\E e^{tY/A}\le\exp((e^t-1)\mu/A)\).
+Write \(a=v/\mu\). Markov's inequality at \(t=\log(1+a)\) gives
+an exponent whose negative, in units of \(\mu/A\), is
+\[
+ (1+a)\log(1+a)-a
+ =\int_0^a\log(1+x)\,dx\ge\int_0^a\frac{x}{1+a}\,dx
+ =\frac{a^2}{2(1+a)} .
+\]
+For the lower tail take \(t=\log(1-a)<0\) when \(0<a<1\).
+The corresponding quantity is
+\[
+ (1-a)\log(1-a)+a
+  =\int_0^a-\log(1-x)\,dx\ge\int_0^a x\,dx=a^2/2 .
+\]
+Use a limit at \(a=1\). For \(a>1\) the lower event is impossible.
+\end{proof}
+
+When the mean is zero the sum vanishes almost surely. In a lower
+test at a fixed \(a\in[0,\mu]\) we may substitute a lower bound
+for \(\mu\) that is still at least \(a\), since
+\((\mu-a)^2/\mu\) has derivative \(1-a^2/\mu^2\ge0\).
+
+We give the entropy argument for the resampling estimate we use,
+in the spirit of the exponential Efron--Stein inequalities
+\cite{BLM}. A pointwise bound on the sum of conditional squared
+changes is useful when many possible changes are unlikely.
+
+\begin{lemma}[Resampling inequality]\label{lem:change}
+Let \(Y\) be a function of independent trials. Write \(Y^i\) for
+the result of independently resampling trial \(i\), and \(\E'_i\)
+for expectation over the fresh trial only. Suppose at every input
+\[
+                       \sum_i\E'_i(Y-Y^i)^2\le V .
+\]
+For \(V>0\) and \(v>0\) each one-sided tail about \(\E Y\) at
+distance \(v\) is at most \(\exp(-v^2/(4V))\). One may take \(V\)
+to be the sum of squared worst changes.
+\end{lemma}
+\begin{proof}
+For \(Z>0\) set \(\Ent(Z)=\E(Z\log Z)-\E Z\log\E Z\) and use a
+subscript \(i\) for averaging over just the original trial \(i\).
+Entropy is convex in \(Z\), since the second derivative in direction
+\(W\) is
+\[
+                \E(W^2/Z)-(\E W)^2/\E Z\ge0
+\]
+by Cauchy--Schwarz. The identity
+\(\Ent(Z)=\E\Ent_1(Z)+\Ent(\E_1 Z)\) follows by expanding both
+terms. Applying the analogous bound inductively to \(\E_1 Z\)
+on the remaining trials and using
+\(\Ent_i(\E_1 Z)\le\E_1\Ent_i(Z)\) for \(i\ne1\) gives
+\(\Ent(Z)\le\sum_i\E\Ent_i(Z)\).
+Concavity of the logarithm implies
+\begin{align*}
+ \E\Ent_i(Z)
+ &\le \E\big[\E_i(Z\log Z)-\E_i Z\,\E_i\log Z\big]\\
+ &=\tfrac12\E\big[(Z-Z^i)(\log Z-\log Z^i)\big].
+\end{align*}
+For \(Z=e^{tY}\), \(t>0\), symmetry lets us restrict to \(Y>Y^i\)
+and remove the factor \(1/2\). On that event the product is
+\[
+ e^{tY}\big(1-e^{-t(Y-Y^i)}\big)t(Y-Y^i)
+                   \le e^{tY}t^2(Y-Y^i)^2 .
+\]
+Summing and conditioning on the original input gives
+\(\Ent(e^{tY})\le t^2 V\E e^{tY}\). If \(\phi(t)=\log\E e^{tY}\),
+then
+\[
+ \left(\frac{\phi(t)}t\right)'
+   =\frac{\Ent(e^{tY})}{t^2\E e^{tY}}\le V .
+\]
+The limit of \(\phi(t)/t\) at zero is \(\E Y\). Integration gives
+\(\log\E e^{t(Y-\E Y)}\le t^2V\). Apply Markov's inequality at
+\(t=v/(2V)\), and repeat for \(-Y\). For \(V=0\), every single
+trial change preserves the value on the product support, so the
+function is constant.
+\end{proof}
+
+\subsection{Scale and conventions}
+
+Project a matching of triples to the labeled pair occurrences
+assigned to its members, dropping the unassigned members. The
+result is a matching of \(J\), and each occurrence retains unit
+coverage upon projection of an optimal cover. Hence by
+\eqref{eq:basic},
+\[
+                     D\le T\le F\le3D .
+\]
+If \(s<2^{1024}\), then \(2^{1026}D^{71/72}>4D\) and greedy
+coloring proves \eqref{eq:A}. For the rest of the proof put
+\begin{equation}\label{eq:scale}
+       s\ge2^{1024},\qquad h=s^{-1},\qquad D=s^{72}.
+\end{equation}
+Logarithms without a base are natural. We use
+\begin{equation}\label{eq:scaleineq}
+ \log_2 s\le s^{1/32},\qquad 2^{30}\le s^{1/32},\qquad
+                  4D^{100}\exp(-s^{1/2})<1 .
+\end{equation}
+The first inequality holds at the left endpoint and
+\(x^{1/32}/\log x\) increases beyond \(e^{32}\). The last follows
+from \(\log4+7200\log s\le7202s^{1/32}<s^{1/2}\).
+Thus in Lemma~\ref{lem:LLL} closed neighborhoods of size at most
+\(D^{100}\) allow failure probabilities up to \(\exp(-s^{1/2})\).
+For nonnegative errors \(a_i\) of sum \(a\le1\), we use
+\[
+ \prod_i(1-a_i)\ge1-a,\qquad
+ \prod_i(1+a_i)\le e^a\le1+2a ,
+\]
+by induction for the first bound and convexity with \(e<3\) for
+the last.
+
+\section{Reserving colors and initializing the states}\label{sec:init}
+
+Define the four budgets
+\begin{equation}\label{eq:budgets}
+ \begin{aligned}
+ P_0&=T+100hD, & P&=T+300hD,\\
+ Q&=\lceil T+600hD\rceil, & K&=\lceil T+800hD\rceil .
+ \end{aligned}
+\end{equation}
+Since \(1\le hD\) and \(T\le3D\), all four lie in \([D,4D]\).
+In particular
+\[
+ \frac{P_0}P=1-\frac{200hD}P\le1-50h,\qquad
+ \frac QP\ge1+\frac{300hD}P\ge1+75h .
+\]
+The first ratio gives slack at each color and the second gives
+surplus total weight at each job.
+
+\subsection{The reserve}
+
+Trim arbitrary lists of size at least \(K\) to \(K\). Mark each
+vertex-color pair independently with probability \(h\). For a
+triple the number of colors marked at all three vertices has mean
+\(Kh^3\ge Dh^3\), and the number marked at any vertex has mean at
+most \(3Kh\le12Dh\). Require at least \(Dh^3/2\) of the former
+and at most \(50Dh\) of the latter. Both are sums of indicators
+independent across colors. By Lemma~\ref{lem:chernoff} the combined
+failure probability is at most
+\[
+ e^{-Dh^3/8}+
+ \exp\left(-\frac{(50-12)^2D^2h^2}{2\cdot50Dh}\right)
+ \le2e^{-Dh^3/8}\le e^{-s^{1/2}} .
+\]
+A test uses at most \(3K\le12D\) trials, and a trial occurs in at
+most \(D\) tests. Thus \(1+12D^2<D^{100}\) bounds the closed
+neighborhoods. Fix a successful outcome by Lemma~\ref{lem:LLL}.
+For each job retain a main list of \(Q\) wholly unmarked colors,
+possible since \(K-Q\ge200hD-1\ge50hD\). Reserve all wholly marked
+colors for repair. At a shared vertex a main use and a repair use
+of the same color would require opposite marks, so they cannot
+conflict.
+
+\subsection{Blocks and their marginals}
+
+Partition each assigned job into its assigned pair and the remaining
+singleton. Partition every other job into three singletons. Write
+\(\blocks(e)\) for this partition. A \emph{name} \(x\) is the
+actual one- or two-element set of a block, and \(n_x\) counts its
+occurrences. Only names that occur are used.
+
+\begin{lemma}\label{lem:blocks}
+Every pair name occurs at least \(Ds^{-26}\) times, and at most
+\(s^{26}\) pair names contain a fixed vertex. Two distinct specified
+singleton names occur together in fewer than \(Ds^{-26}\) jobs.
+A specified pair name and singleton name occur together at most once.
+\end{lemma}
+\begin{proof}
+All jobs assigned to a given pair are assigned at its visit, and
+the groups assigned to different pairs through a common vertex
+are disjoint subfamilies of its star. This gives the first two
+counts. A job with two singleton blocks has three and was still
+unassigned at the visit of the pair of specified vertices. If
+there were at least \(Ds^{-26}\) such jobs they would have been
+assigned at that visit. Finally, a pair and a singleton together
+determine the triple, and simplicity excludes a second copy.
+\end{proof}
+
+For comparison, counting all pairs of codegree at least \(a>0\)
+before making assignments gives the degree bound
+\(\lfloor2D/a\rfloor\) for the graph of these pairs, since
+\(\sum_{y\ne v}d(\{v,y\})=2d(v)\). The factor two is attained by
+taking all triples through a center and two of \(b\) neighbors,
+at \(a=b-1\). If \(b_0=\lfloor2D/a\rfloor\), the number of triples
+at a vertex containing at least two such pairs is at most
+\(\binom{b_0}2+b_0\max\{b_0-1,0\}\). Count paths of length two
+with that vertex as center or end. Each path specifies at most
+one triple. Successive assignment avoids having to remove any
+of these triples.
+
+A \emph{state} is a matching of names, possibly leaving some
+vertices unused. There is a distribution of states with inclusion
+probabilities
+\begin{equation}\label{eq:marg}
+                   p_x=n_x/P_0+h\ind_{\{|x|=1\}} .
+\end{equation}
+Indeed, divide the weights of an optimal fractional coloring of
+\(J\) by \(P_0\), fill the remaining probability with the empty
+matching and forget the occurrence labels. Occurrences of a given
+pair cannot appear together, giving the required pair probabilities.
+With a missing singleton count interpreted as zero, the vacancy
+probability at \(v\) is
+\[
+ 1-\frac{d(v)-n_{\{v\}}}{P_0}
+ \ge\frac{n_{\{v\}}}{P_0}+\frac{100hD}{P_0}
+ \ge\frac{n_{\{v\}}}{P_0}+25h .
+\]
+For a singleton name \(\{v\}\), conditionally on vacancy, insert
+it with probability \(p_{\{v\}}\) divided by the vacancy probability.
+These insertions may be made independently given the pair matching.
+In particular
+\begin{equation}\label{eq:psizes}
+ p_x\ge
+ \begin{cases}
+ s^{-26}/4 & (|x|=2),\\
+ h & (|x|=1),
+ \end{cases}
+ \qquad
+ \frac{n_x}{Pp_x}\le\frac{P_0}{P}\le1-50h .
+\end{equation}
+
+\subsection{Mixing two fixed states}
+
+\begin{lemma}\label{lem:mix}
+Given two states and an integer \(L\ge2\), there is a random state
+such that, for every name with average input indicator \(y\), the
+output indicator has expectation in \([(1-1/L)y,y]\) and is at most
+\(2y\) pointwise. Each indicator reads at most \(100(L+1)\) trials,
+and each trial can enter at most \(100(L+1)\) indicators.
+\end{lemma}
+\begin{proof}
+Keep common names. On names exclusive to one state join intersecting
+names from opposite states. Common names are disjoint from all of
+these. A name meets at most two members of the other matching, so
+the components are paths, including isolated names, and even cycles.
+Fix an origin and orientation giving a linear order along each
+component, with cyclic adjacency retained on a cycle.
+
+Leave components of size less than \(L\) intact. In each remaining
+component partition the order into intervals of length \(L\),
+adding the remainder to the last interval. Each length is between
+\(L\) and \(2L-1\). Delete one uniformly chosen position per interval,
+independently. In each surviving segment toss an independent fair
+coin to choose an input state, and keep its names on the segment.
+No adjacent surviving names lie in different segments. This gives
+a matching. An exclusive name survives deletion with probability
+at least \(1-1/L\), and conditionally on the cuts is then chosen
+with probability \(1/2\). Common and missing names are deterministic,
+and the pointwise bound follows in all cases.
+
+Place the cut trial at the beginning of its interval and provide
+independent coins in advance at every possible segment start. A
+surviving position locates the preceding cut in its own interval
+or the preceding one, using the path start when appropriate and
+wrapping around a cycle. With just one cyclic interval the same
+cut serves on both sides. A short intact component uses its origin.
+Thus all possibly queried trials lie within \(6L+6\) positions in
+either direction. At most two trials and one output are attached
+to each position. The bound \(2(2(6L+6)+1)\le100(L+1)\) works
+both from a position to its trials and from any trial to all
+outputs which might read it.
+\end{proof}
+
+\subsection{An array whose size depends only on the degree}
+
+Set
+\begin{equation}\label{eq:array}
+ N=2^{\lceil34\log_2 s\rceil},\qquad
+ B=2^{\lceil8\log_2 s\rceil},\qquad J_0=\log_2 N .
+\end{equation}
+Thus \(s^{34}\le N<2s^{34}\), \(s^8\le B<2s^8\), and
+\(J_0\le35s^{1/32}\le s^{1/8}\) by \eqref{eq:scaleineq}.
+Independent sampling of \(N\) entire matchings would give no
+local dependence bound for the frequency tests. Instead, we
+begin with as many states as needed and use Lemma~\ref{lem:mix}
+to reduce their number.
+
+\begin{lemma}\label{lem:initialize}
+There is an array of \(N\) states in which every name \(x\) has
+relative frequency \(y_x\) satisfying
+\[
+                         |y_x-p_x|\le66s^{-2}p_x .
+\]
+\end{lemma}
+\begin{proof}
+In the distribution of states realizing \eqref{eq:marg}, round
+each probability down to a multiple of \(1/b_0\), where \(b_0\ge N\)
+is a power of two. Put the remainder on the empty state. With
+\(r_0\) states of positive probability, the loss for any name is
+at most \(r_0/b_0\). Choose \(b_0\) large enough that this is at
+most \(s^{-2}\min_x p_x\), and form the corresponding array.
+
+At size \(b>N\), put
+\[
+ X=b/N,\qquad L=\lceil s^2 X^{1/4}\rceil,\qquad v=s^{-2}X^{-1/8}.
+\]
+Pair consecutive states and mix each pair independently. The trial
+counts in Lemma~\ref{lem:mix} are at most
+\(100(L+1)\le300s^2X^{1/4}\le s^{17/8}X^{1/4}\).
+For a name of input frequency \(y\ge p_x/2\), the mean output
+frequency lies in \([(1-v)y,y]\), since \(1/L\le v\). Require
+deviation from this mean at most \(vy\). The \(b/2\) output
+indicators are independent for this name. In the upper-tail bound
+the mean plus the test distance is at most \((b/2)2y\), and in
+the lower-tail bound the mean is at most \((b/2)y\). Thus failure
+has probability at most
+\[
+ 2\exp(-bv^2y/8)\le2\exp(-s^4X^{3/4}/64),
+\]
+using \(b\ge s^{34}X\) and \(y\ge s^{-26}/8\).
+
+Each test reads at most \(bs^{17/8}X^{1/4}\) trials and each trial
+serves at most \(s^{17/8}X^{1/4}\) tests. The closed neighborhood
+has size at most \(1+bs^{17/4}X^{1/2}\le b^3\), since
+\(b^2\ge s^{68}X^2\). To apply Lemma~\ref{lem:LLL} even at
+arbitrarily large \(b_0\), observe that
+\begin{align*}
+ \log(8b^3)&\le6+102\log s+3\log X\\
+ &\le (6+102+6)s^{1/32}X^{3/4}
+ <s^4X^{3/4}/64 .
+\end{align*}
+Here \(\log X=\int_1^X t^{-1}\,dt\le2X^{3/4}\) for \(X\ge1\).
+We may therefore fix a successful halving.
+
+Its relative change is at most \(2v\), including the loss in the
+mean. The sum of the relative error bounds, including the initial
+rounding, is at most
+\[
+ s^{-2}\left(1+2\sum_{i\ge1}2^{-i/8}\right)
+ =s^{-2}\left(1+\frac{2}{2^{1/8}-1}\right)\le33s^{-2},
+\]
+since \(2^{1/8}-1\ge(\log2)/8\ge1/16\). The product bounds of
+Section~\ref{sec:tools} give relative error at most \(66s^{-2}\)
+at every stage. This proves inductively the input bound \(y\ge p_x/2\)
+and proves the assertion at \(N\).
+\end{proof}
+
+\section{Halving separately for each color}\label{sec:halve}
+
+Give every color appearing on a main list a copy of the same initial
+array from Lemma~\ref{lem:initialize}. At each size
+\(b=N,N/2,\ldots,2\), halve every array by mixing consecutive
+pairs with \(L=\lceil s^2\rceil\). Use independent trials for
+different pairs and colors. At a single step each new frequency
+reads at most \(bR\) trials and a trial can enter at most \(R\)
+frequencies, where
+\[
+                          R=s^{17/8}
+\]
+by Lemma~\ref{lem:mix} and \eqref{eq:scaleineq}. All trial sets
+in this section refer to one step with the input arrays fixed.
+
+\subsection{Factors and the delayed update}
+
+A choice \((e,c)\) consists of a job and a color on its main list.
+Write \(A_{xc}\) for the current frequency of name \(x\) at color
+\(c\). Begin with every block active in every choice. While active,
+the factor of \(x\in\blocks(e)\) is
+\[
+ f_x=
+ \begin{cases}
+ A_{xc}/p_x & \text{if \(x\) is a pair or \(b\le B\)},\\
+ 1          & \text{if \(x\) is a singleton and \(b>B\)} .
+ \end{cases}
+\]
+When a block is \emph{frozen} in a choice, it becomes inactive in
+that choice and its current factor is retained permanently. The
+frequency itself continues to evolve. The values of the factors
+can thus depend on \(e,c\) even when the name is fixed.
+
+Use the weights and sums
+\begin{align}
+ w_{ec}&=\frac1P\prod_{x\in\blocks(e)}f_x,\qquad
+ w_{ec}^{[x]}=\frac1{Pp_x}
+                   \prod_{y\in\blocks(e)\setminus\{x\}}f_y,
+                   \label{eq:weights}\\
+ Z_e&=\sum_c w_{ec},\qquad
+ U_{xc}=\sum_{\substack{e:\ x\text{ active}\\\text{in }(e,c)}}w_{ec}^{[x]} .
+                   \label{eq:rowsums}
+\end{align}
+All sums are over main choices. The omitted numerator in
+\(w_{ec}^{[x]}\) is replaced by one even for a zero frequency.
+This is an upper bound on the weight if \(x\) is selected in the
+final state. Indeed \(0\le f_x\le1/p_x\) throughout.
+
+We record bounds valid even if all factors are replaced by their
+maxima. For a pair and a singleton the weight is at most
+\(4s^{27}/D=4s^{-45}\) by \eqref{eq:psizes}. Three singletons cost
+at most \(s^3/D=s^{-69}\). At a fixed color, Lemma~\ref{lem:blocks}
+therefore gives the following upper bounds on total weight for
+jobs containing both indicated names, also with omissions.
+\begin{equation}\label{eq:jointnames}
+ \begin{array}{ll}
+ \text{one pair and one singleton} &4s^{-45},\\
+ \text{two distinct singletons} &(Ds^{-26})s^3/D=s^{-23}.
+ \end{array}
+\end{equation}
+The second bound is deterministic because the third factor must
+also be a singleton. No information on its realized frequency is
+needed.
+
+\begin{proposition}\label{prop:halve}
+The halvings and choices of frozen blocks can be made so that at
+every size
+\begin{equation}\label{eq:invariant}
+                    Z_e\ge1+70h,\qquad U_{xc}\le1-45h .
+\end{equation}
+At size one each active factor equals the indicator of its name
+in the final state of \(c\), divided by \(p_x\).
+\end{proposition}
+\begin{proof}
+Initially Lemma~\ref{lem:initialize}, the budget ratios and
+\eqref{eq:psizes} give
+\begin{align*}
+ Z_e&\ge(1+75h)(1-66s^{-2})^3\ge1+74h,\\
+ U_{xc}&\le(1-50h)(1+66s^{-2})^2\le1-49h .
+\end{align*}
+Indeed \(66s^{-2}\le h/100\), and each row has at most \(n_x\)
+terms with at most two unomitted factors.
+
+\smallskip
+\noindent\emph{Freezing before a step.}
+An active factor is varying if it is a pair or \(b\le B\).
+Before sampling, freeze both members of every pair of varying
+factors in one choice whose proposed new frequencies may read a
+common trial. Take the union of these pairs before acting.
+This leaves \(Z_e\) unchanged and can only remove terms from
+\(U_{xc}\). Above \(B\) there is no freezing, because each job
+has at most one pair. In each product the remaining varying
+factors now have disjoint trial sets.
+
+Use primes for the next values before making any switch from
+waiting singleton factors to frequencies. Averaging
+Lemma~\ref{lem:mix} over the paired states gives
+\((1-s^{-2})f_x\le\E f'_x\le f_x\) and \(f'_x\le2f_x\)
+pointwise for each varying factor. By independence within a product,
+if \(w\) and \(w'\) denote its old and new weights, then
+\[
+      (1-3s^{-2})w\le\E w'\le w,\qquad 0\le w'\le8w .
+\]
+Indeed, there are at most three varying factors. These bounds hold
+also for products with an omission and when the old product vanishes.
+
+With the post-freezing inputs we require
+\begin{align}
+ Z'_e&\ge(1-4s^{-2})Z_e,\label{eq:stepZ}\\
+ U'_{xc}&\le U_{xc}+s^{-2},\label{eq:stepU}\\
+ |A'_{xc}-\E A'_{xc}|&\le p_x s^{-2}
+       \qquad (|x|=1,\ b>B).\label{eq:stepA}
+\end{align}
+
+\smallskip
+\noindent\emph{Job sums.}
+The terms at a job are independent across colors. The mean is
+between \((1-3s^{-2})Z_e\) and \(Z_e\), leaving a distance of at
+least \(s^{-2}Z_e\) in \eqref{eq:stepZ}. Using the term bound
+\(4s^{-45}\), Lemma~\ref{lem:chernoff} bounds failure by
+\[
+ \exp\left(-\frac{s^{-4}Z_e^2}{8s^{-45}Z_e}\right)
+                       \le\exp(-s^{41}/8)
+\]
+since \(Z_e\ge1\).
+
+\smallskip
+\noindent\emph{Rows with one factor omitted.}
+The mean of \(U'_{xc}\) is at most \(U_{xc}\). For any one further
+varying name the old row mass having that name is at most
+\[
+ H_b=\begin{cases}
+ 4s^{-45}&(b>B),\\
+ s^{-23}&(b\le B).
+ \end{cases}
+\]
+Indeed above \(B\) the further name must be a pair, so \(x\) must
+be a singleton if any such term exists. At and below \(B\) both
+bounds of \eqref{eq:jointnames} apply.
+
+For each trial \(i\), let \(M_i\) be the old mass of row terms
+reading it at any unomitted varying factor. There are at most \(R\)
+frequencies reading one trial, and each term uses at most \(3bR\)
+trials. Since the old row mass is at most one,
+\(\max_i M_i\le RH_b\) and \(\sum_i M_i\le3bR\).
+A change of trial \(i\) costs at most \(8M_i\), as the affected
+terms are nonnegative and bounded by eight times their old values.
+The sum of squared worst changes is at most
+\begin{align*}
+ 64\sum_i M_i^2&\le192bR^2H_b\\
+ &\le
+ \begin{cases}
+ 1536s^{34+17/4-45}=1536s^{-27/4} &(b>B),\\
+ 384s^{8+17/4-23}=384s^{-43/4} &(b\le B)
+ \end{cases}\\
+ &\le s^{-6}.
+\end{align*}
+Here we used \(b\le N<2s^{34}\) or \(b\le B<2s^8\), respectively.
+Lemma~\ref{lem:change} bounds failure in \eqref{eq:stepU} by
+\(\exp(-s^{-4}/(4s^{-6}))=\exp(-s^2/4)\).
+
+\smallskip
+\noindent\emph{Waiting singletons.}
+While \(b>B\), the input frequency of a singleton is at most
+\(2p_x\) inductively. Its loss in mean in one step is then at most
+\(2s^{-2}p_x\). Success in \eqref{eq:stepA} gives an absolute
+change at most \(3s^{-2}p_x\). Including initialization, the
+relative error up to and including arrival at \(B\) is at most
+\begin{equation}\label{eq:xi}
+             \xi=(66+3J_0)s^{-2}\le h/100 ,
+\end{equation}
+since \(J_0\le s^{1/8}\). This justifies the induction. For the
+\(b/2\) independent output indicators the mean frequency plus the
+tolerance is at most \(3p_x\). Lemma~\ref{lem:chernoff} gives
+failure probability at most
+\[
+ 2\exp(-bs^{-4}p_x/12)\le2\exp(-s^3/12)
+\]
+using \(b>B\ge s^8\) and \(p_x\ge s^{-1}\).
+
+\smallskip
+\noindent\emph{Simultaneous choice and the switch.}
+All three failure bounds are at most \(\exp(-s^{1/2})\) by
+\eqref{eq:scale}. A test uses at most \(4D\) terms of at most three
+frequencies, so at most \(12DbR\) trials. A trial enters at most
+\(R\) frequencies. Each frequency occurs in at most \(D\) choices,
+since its name contains a vertex, and each choice occurs in at most
+four sum tests. Including the individual frequency test gives the
+closed neighborhood bound
+\[
+ 1+12DbR^2(4D+1)\le1+120D^2s^{34+17/4}<D^{100}.
+\]
+Lemma~\ref{lem:LLL} gives simultaneous success.
+
+Upon arrival at \(B\) each waiting singleton factor changes from
+one to a number within \(\xi\) of one. This happens only once.
+The switch multiplies job sums by at least \(1-3\xi\) and row
+sums by at most \(1+6\xi\). Over any initial sequence of successful
+steps, allowing all additive row errors before the switch for
+an upper bound, we have
+\begin{align*}
+ Z_e&\ge(1+74h)(1-4J_0s^{-2})(1-3\xi)\ge1+70h,\\
+ U_{xc}&\le(1-49h+J_0s^{-2})(1+6\xi)\le1-45h .
+\end{align*}
+Indeed \(4J_0s^{-2}\le h/100\), \(\xi\le h/100\) and
+\(1+74h\le2\). These bounds close the induction. At size one the
+frequency is the indicator in the single remaining state.
+\end{proof}
+
+\subsection{The weight set aside}
+
+For a name at a fixed color, at most \(bR^2\) other names can
+share a trial with it at one step. Freezing starts only at \(b\le B\).
+Thus the total number of possible partners over the chosen sequence
+of steps is at most
+\begin{equation}\label{eq:partners}
+              J_0BR^2\le2s^{1/8+8+17/4}\le s^{13}.
+\end{equation}
+This is where delaying the singleton update matters. With \(N\)
+in place of \(B\), this count would be too large to use with
+the deterministic \(s^{-23}\) bound in \eqref{eq:jointnames}.
+
+\begin{lemma}\label{lem:frozen}
+Fix a color \(c\) and use the final weights \(w_{ec}\).
+At any vertex \(v\), the total weight of choices whose block
+containing \(v\) is frozen is at most \(s^{-5}\).
+For a fixed pair name the weight on choices with that pair frozen
+is at most \(4s^{-32}\). The same bound holds for a fixed singleton
+name on choices containing it and a frozen pair.
+\end{lemma}
+\begin{proof}
+Charge a frozen block to a partner sharing a trial at the step
+when it froze. There is at most one singleton name at \(v\) and
+at most \(s^{26}\) pair names containing \(v\). For the singleton
+we can bound separately the charges to singletons and to pairs.
+A pair can be charged only to a singleton. By \eqref{eq:jointnames}
+and \eqref{eq:partners} the total charge is at most
+\begin{equation}\label{eq:frozen}
+ s^{13}\big(s^{-23}+(1+s^{26})4s^{-45}\big)
+              =s^{-10}+4s^{-32}+4s^{-6}\le s^{-5}.
+\end{equation}
+The estimates apply to final weights because they allowed every
+factor its maximum. A fixed pair has at most \(s^{13}\) partners
+at cost \(4s^{-45}\) each. In a two-block job, both blocks freeze
+together or neither ever freezes. Thus a fixed singleton paired
+with a frozen pair has the same bound \(s^{13}\cdot4s^{-45}\).
+\end{proof}
+
+\section{Allocating capacity to frozen incidences}\label{sec:designate}
+
+Each remaining state at a color is a matching of names. It can
+supply one slot per active name, but a frozen factor may be positive
+even when its name is missing from that state. We allocate vertices
+to frozen incidences by a new experiment, independent of the reserve
+marks. The allocation must keep both slot loads and the joint weight
+of any two points small.
+
+Independently designate each vertex-color pair with probability
+\(h\). For \((e,c)\) let \(S_{ec}\) be the union of the frozen
+blocks of this choice, and put
+\begin{equation}\label{eq:designation}
+ \widetilde w_{ec}
+  =s^{|S_{ec}|}w_{ec}\,
+   \ind_{\{\{v\in e:(v,c)\text{ is designated}\}=S_{ec}\}} .
+\end{equation}
+For each positive weight form an \emph{option} with the following
+points.
+\begin{itemize}
+\item A job point identifying \(e\).
+\item An active slot \((x,c)\) for each active block \(x\).
+\item A designated slot for each vertex of \(S_{ec}\) at \(c\).
+\end{itemize}
+These are disjoint types of points. A load is the sum of weights
+on options through the point. A matching of options is a partial
+list coloring. Indeed two options using the same job share its job
+point. At a common vertex and color, both uses are designated or
+both are active by \eqref{eq:designation}. In the second case the
+two active names must be equal since positive active factors lie
+in the same final matching of names. In either case the options
+share a slot.
+
+\begin{proposition}\label{prop:options}
+The designations can be chosen so that every job has load at least
+\(1+60h\) and every slot has load at most \(1-44h\). After scaling
+each job's weights down to total one, every two distinct points
+have joint weight at most \(2s^{-20}\). Every option has at most
+four points and every point belongs to at most \(4D\) options.
+\end{proposition}
+\begin{proof}
+A designated slot has load at most \(s^3s^{-5}=s^{-2}\le1-44h\)
+by Lemma~\ref{lem:frozen}. At a job the terms are independent over
+colors, with mean
+\[
+ s^{|S_{ec}|}h^{|S_{ec}|}(1-h)^{3-|S_{ec}|}w_{ec}
+                 =(1-h)^{3-|S_{ec}|}w_{ec}.
+\]
+The mean sum is at least
+\((1-3h)(1+70h)=1+67h-210h^2\ge1+66h\).
+The largest term is at most \(s^3\cdot4s^{-45}=4s^{-42}\).
+By the monotonicity following Lemma~\ref{lem:chernoff}, the lower
+failure probability is at most
+\[
+ \exp\left(-\frac{(6h)^2}{8s^{-42}(1+66h)}\right)
+ \le\exp(-s^{40}) .
+\]
+
+For an active slot \((x,c)\), drop the requirements of
+nondesignation in \eqref{eq:designation} to obtain an upper sum.
+Its expectation is the sum of the old \(w_{ec}\) in this row,
+since only the \(|S_{ec}|\) positive requirements remain.
+This sum is at most \(U_{xc}\le1-45h\). Let \(a_v\) denote the
+sum of those old weights in the row for which \(v\in S_{ec}\).
+A job containing a pair cannot contribute to \(a_v\), since the
+two blocks would be one active and one frozen. Thus all contributions
+use distinct singleton names \(x\) and \(\{v\}\). By
+\eqref{eq:jointnames}, \(\max_v a_v\le s^{-23}\), and
+\(\sum_v a_v\le3U_{xc}\le3\). Changing the designation at \(v,c\)
+costs at most \(s^3a_v\), so the squared changes sum to at most
+\(s^6\max_v a_v\sum_v a_v\le3s^{-17}\). Lemma~\ref{lem:change}
+at distance \(h\) bounds upper failure by \(\exp(-s^{15}/12)\).
+
+A job or row test uses at most \(3\cdot4D=12D\) trials. Each
+trial enters at most \(D\) choices and each choice at most four
+tests. Thus \(1+48D^2<D^{100}\) bounds the closed neighborhoods,
+and both failure bounds are below \(\exp(-s^{1/2})\). Apply
+Lemma~\ref{lem:LLL} and divide all weights at each job by its
+load. Every slot load can only decrease.
+
+Two job points never occur together. A job and slot determine
+at most one option, since the slot gives the color, and its weight
+is at most \(4s^{-42}\). Two slots must have the same color to
+occur together. For a three-singleton job they then specify two
+distinct vertices, contributing at most \(s^3s^{-23}\) in total
+by \eqref{eq:jointnames}. A job with a pair and two active slots
+contributes at most \(s^3\cdot4s^{-45}\), since the two names
+determine the job. A job with a pair and any designated slot has
+both blocks frozen, and all its slots are designated. For two fixed
+designated vertices, either they form the pair or one of the two
+is the singleton. These three possibilities cost at most
+\(s^3\cdot3\cdot4s^{-32}\) by the two refined bounds of
+Lemma~\ref{lem:frozen}. Even summing all these bounds gives
+\[
+             s^{-20}+4s^{-42}+12s^{-29}\le2s^{-20}.
+\]
+An option uses one job and at most three slots. Each job has at most
+\(Q\le4D\) choices. Any slot fixes a vertex and a color, hence
+occurs in at most \(D\) choices.
+\end{proof}
+
+\section{A matching leaving few uncolored jobs}\label{sec:nibble}
+
+We apply a R\"odl nibble to the weighted options of
+Proposition~\ref{prop:options}. Only slots receive supplementary
+sets. Thus every job removed in a round is actually colored.
+Slack at the slots allows us to normalize exactly at every surviving
+job, which keeps the deletion probabilities uniform over the
+original stars.
+
+\subsection{Parameters and the update}
+
+Set
+\begin{equation}\label{eq:roundpar}
+ \theta=s^{-2},\qquad u=1-\theta,\qquad \eta=s^{-7/2},\qquad
+ n=\min\{j\ge0:u^j\le s^{-4}\}.
+\end{equation}
+Minimality and \(\log u\le-\theta\) give
+\[
+ us^{-4}<u^n\le s^{-4},\qquad
+ n\le1+4s^2\log s\le s^{17/8},
+\]
+using \(5s^{1/32}\le s^{1/8}\). Call the surviving options
+\emph{real sets}. At input \(i\), \(0\le i\le n\), write \(w_g\)
+for their current weights and \(d_x=\sum_{g\ni x}w_g\) for their
+loads. We maintain
+\begin{equation}\label{eq:roundload}
+ d_x=1\ \text{at live jobs},\qquad
+ d_x\le1-44h+4i\eta<1\ \text{at live slots}.
+\end{equation}
+The strict inequality follows from
+\(4n\eta\le4s^{-11/8}\le h\), and the initial bounds hold by
+Proposition~\ref{prop:options}.
+
+In each round \(i<n\) add a singleton at each live slot of weight
+\(1-d_x\) if positive. All points now have total load one.
+Independently mark each real or supplementary set \(g\) with
+probability \(\theta w_g\). Retain a marked set exactly when no
+other marked set meets it. Record the retained real sets, delete
+the points of every retained set and all real sets touching these
+points, and discard the supplements. Multiply each surviving real
+weight by \(u^{1-|g|}\), then divide it by the resulting total at
+its unique job. We shall ensure that every divisor is at least
+\(1-\eta\).
+
+At each input reached with these divisors the joint weight at any
+two distinct points is at most
+\begin{equation}\label{eq:lambda}
+                             \lambda=32s^{-8}.
+\end{equation}
+Indeed the inflation of a real weight is at most
+\[
+ u^{-3n}(1-\eta)^{-n}
+ \le u^{-3}s^{12}(1-n\eta)^{-1}\le16s^{12},
+\]
+since \(u>1/2\) and \(2n\eta<1/2\). Multiply by the initial
+\(2s^{-20}\). Singleton supplements make no contribution to a
+two-point weight.
+
+\subsection{Sensitivity to one mark}
+
+\begin{lemma}\label{lem:resample}
+Resample the mark of set \(j\), and let \(S_j\) be the union of
+the sets whose retention status changes. At every input,
+\[
+                 |S_j|\le20,\qquad
+                 \sum_j\E'_j\ind_{\{v\in S_j\}}\le10
+                 \quad\text{for each point }v .
+\]
+Consequently a statistic whose change is at most
+\(\sum_{v\in S_j}c_v\) for nonnegative constants \(c_v\) admits
+\(V=200\sum_v c_v^2\) in Lemma~\ref{lem:change}.
+\end{lemma}
+\begin{proof}
+Only \(j\) itself and neighbors retained on the side with the mark
+of \(j\) absent can change. Those neighbors are disjoint and each
+meets \(j\), so there are at most four. The union has size at most
+\(4(1+4)=20\).
+
+Fix the original marks and a point \(v\). At most one retained
+set through \(v\) can be lost. Erasing its mark costs at most one
+in summed probability. Adding a mark meeting it costs at most
+\(4\theta\), by summing the unit loads at its points. A gain by
+adding a mark through \(v\) costs at most \(\theta\). A gain by
+removing a blocker requires a marked set through \(v\) with exactly
+one marked neighbor. If there are three or more marked sets through
+\(v\), each has at least two such neighbors. Otherwise there are
+at most two candidates and each has a unique blocker. Their cost
+is at most two. These contributions sum to at most
+\(1+4\theta+\theta+2\le10\). Finally,
+\[
+ \sum_j\E'_j\left(\sum_{v\in S_j}c_v\right)^2
+ \le20\sum_v c_v^2\sum_j\E'_j\ind_{\{v\in S_j\}}
+ \le200\sum_v c_v^2
+\]
+by Cauchy--Schwarz.
+\end{proof}
+
+\subsection{Survival and normalization}
+
+Conditional on the mark of \(g\), the other intersecting sets have
+total mark probability at most \(4\theta\). Thus
+\[
+ (1-4\theta)\theta w_g
+ \le\Pr(g\text{ retained})\le\theta w_g .
+\]
+Say that a point is hit if some retained set contains it.
+Retentions through a point are mutually exclusive. Summing over
+its unit load shows that the hit probability is between
+\(\theta-4\theta^2\) and \(\theta\). Two distinct points are hit
+together with probability at most \(\theta\lambda+\theta^2\).
+A common mark contributes at most \(\theta\lambda\) by
+\eqref{eq:lambda}, and distinct marks contribute at most the
+product of the two sums of mark probabilities by independence.
+
+For \(j\le3\) distinct points let \(p_j\) be the probability that
+all survive. The indicator that at least one is hit lies between
+the number of hits minus its number of unordered pairs and the
+number of hits. It follows that
+\begin{align*}
+ 1-j\theta\le p_j
+ &\le1-j\theta+4j\theta^2+\binom j2(\theta\lambda+\theta^2)\\
+ &\le1-j\theta+18\theta^2 ,
+\end{align*}
+since \(\lambda\le\theta\). For independent hits of probability
+\(\theta\) the same two indicator bounds place \(u^j\) between
+\(1-j\theta\) and \(1-j\theta+\binom j2\theta^2\).
+Thus \(|p_j-u^j|\le18\theta^2\).
+
+Let \(I_v\) indicate survival of \(v\). At each live point test
+\begin{equation}\label{eq:Y}
+ Y_x=\sum_{\substack{g\ni x\\g\ {\rm real}}}
+             u^{1-|g|}w_g\prod_{v\in g\setminus\{x\}}I_v,
+ \qquad |Y_x-d_x|\le\eta .
+\end{equation}
+The omission of \(I_x\) avoids a fluctuation of order one if \(x\)
+is deleted. On its survival \(Y_x\) is exactly the provisional load.
+Each product contains at most three indicators. Since
+\(u^{-3}\le2\), the survival estimate gives
+\[
+ |\E Y_x-d_x|\le 18\theta^2 u^{-3}d_x\le36\theta^2
+                   \le\eta/2 ,
+\]
+the last inequality using \(72\le s^{1/2}\).
+
+For \(v\ne x\) take \(c_v=2\sum_{g\supseteq\{x,v\}}w_g\) and
+\(c_x=0\). A changed product requires a changed survival indicator
+at some \(v\ne x\), which can occur only for \(v\in S_j\).
+The sum of these costs over \(S_j\) bounds the change of \(Y_x\).
+Moreover
+\[
+ \sum_v c_v=2\sum_{g\ni x}(|g|-1)w_g\le6,\qquad
+ \max_v c_v\le2\lambda .
+\]
+By Lemma~\ref{lem:resample} we can take
+\(V\le200\cdot6\cdot2\lambda=2400\lambda\).
+Lemma~\ref{lem:change} at distance \(\eta/2\) bounds the probability
+of failure in \eqref{eq:Y} by
+\begin{equation}\label{eq:Ytail}
+ 2\exp\left(-\frac{\eta^2}{38400\lambda}\right)
+     =2\exp(-s/1228800)\le\exp(-s^{1/2}).
+\end{equation}
+At a surviving job \(Y_x\in[1-\eta,1+\eta]\), so the divisor is
+positive and the new load is exactly one. At a surviving slot the
+new load is at most
+\[
+ \frac{d_x+\eta}{1-\eta}
+       =d_x+\frac{\eta(1+d_x)}{1-\eta}\le d_x+4\eta .
+\]
+This yields \eqref{eq:roundload} and the required divisor bound for
+the next input whenever the tests succeed.
+
+\subsection{Control at the original vertices}
+
+For each original vertex \(v\) let \(z_i(v)\) be the number of
+live jobs incident to it at input \(i\). In addition to \eqref{eq:Y}
+require
+\begin{equation}\label{eq:z}
+        z_{i+1}(v)\le(u+4\theta^2)z_i(v)+s^{-6}D .
+\end{equation}
+There is no supplementary set at a job. Each such job is colored
+if hit and otherwise remains live. By the one-point estimate the
+mean is at most \((u+4\theta^2)z_i(v)\). The count has costs one
+on at most \(D\) job points and zero elsewhere. Thus
+Lemmas~\ref{lem:resample} and~\ref{lem:change} give failure probability
+at most
+\[
+             \exp\left(-\frac{(s^{-6}D)^2}{800D}\right)
+               =\exp(-s^{-12}D/800)\le\exp(-s^{1/2}).
+\]
+
+For locality take the bipartite incidence graph of current sets
+and points, and adjoin a vertex for each original vertex joined
+to its incident live job points. Set nodes have degree at most
+four, slots have at most \(4D\) real incidences and one supplement,
+job points have at most \(4D\) incidences and three original
+neighbors, and each added vertex has degree at most \(D\). The
+maximum degree is at most \(4D+4\le D^2\). Survival of a point
+reads marks of its incident sets and their intersecting sets,
+within distance three. Each test in \eqref{eq:Y} or \eqref{eq:z}
+reads marks within distance five of its center. Tests sharing
+a trial therefore have centers at distance at most ten. The
+closed neighborhood size is at most
+\((1+D^2)^{10}<D^{100}\). By Lemma~\ref{lem:LLL} and
+\eqref{eq:scaleineq} we can fix all tests successfully in this
+round. Induction gives \(n\) such rounds regardless of the number
+of original vertices or colors.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:A}]
+The recorded real options form a matching, since every retained
+point is deleted before the next round. Let \(\rho=u+4\theta^2\).
+Using \(u>1/2\) and \(8n\theta^2\le8s^{-15/8}\le1/2\), we get
+\[
+ \rho^n\le u^n\exp(8n\theta^2)\le2s^{-4},\qquad
+ 1-\rho=\theta-4\theta^2\ge\theta/2 .
+\]
+Iterating \eqref{eq:z} from \(z_0(v)\le D\) gives
+\[
+ z_n(v)\le\rho^nD+\frac{s^{-6}D}{1-\rho}
+             \le2s^{-4}D+2s^{-6}D/\theta=4s^{-4}D .
+\]
+Color the remaining triples greedily from their reserves. Each
+has at most \(12s^{-4}D\) previous conflicting repairs, fewer
+than \(Dh^3/2\) since \(s>24\). Main colors cannot conflict with
+repairs at a shared vertex. We have colored from arbitrary lists
+of size \(K=\lceil T+800D^{71/72}\rceil\) in the range
+\eqref{eq:scale}. The small-degree argument in
+Section~\ref{sec:tools} completes the proof.
+\end{proof}
+
+\section{The boundary for simple triples}\label{sec:boundary}
+
+The preceding results compare the two integral indices with the
+fractional one uniformly in the order. For particular ways of
+giving repeated edges distinct third vertices we can say more
+about the ordinary index.
+
+\subsection{An equal pool of third vertices}
+
+We give the two elementary graph arguments used to prove the
+equal-pool formulas.
+
+\begin{lemma}[Balancing color classes]\label{lem:balance}
+A partition of a loopless multigraph into matchings, allowing empty
+classes, can be changed without altering the number of classes so
+that their sizes differ by at most one.
+\end{lemma}
+\begin{proof}
+Use the equalization argument of de Werra and McDiarmid
+\cite{deWerra,McDiarmid}. If two classes have sizes \(a\ge b+2\),
+their union consists of alternating paths and even cycles, possibly
+cycles of length two. Each cycle has equal counts, and on each
+path the counts differ by at most one. Some path has one extra
+edge of the larger class. Interchanging the two colors there
+preserves properness and decreases the sum of squares by
+\[
+           a^2+b^2-(a-1)^2-(b+1)^2=2(a-b-1)>0 .
+\]
+This nonnegative integral potential proves termination.
+\end{proof}
+
+\begin{lemma}[Bipartite matching and edge coloring]\label{lem:Hall}
+A finite bipartite multigraph has a matching saturating the left
+shore if every subset of that shore has at least its size in
+neighbors. A bipartite multigraph of maximum degree at most \(m\)
+has a proper edge coloring with \(m\) colors.
+\end{lemma}
+\begin{proof}
+Take a maximum matching. From all unmatched left vertices follow
+unmatched edges to the right and matched edges to the left. A free
+right vertex reached by a shortest such path allows the matching
+to grow by interchanging matched and unmatched edges on the path.
+Hence all reached right vertices are matched to reached left vertices.
+All neighbors of reached left vertices are reached, since their
+matched edges, when present, were used to enter them. An unmatched
+left vertex would therefore make the reached left set strictly
+larger than its neighborhood, a contradiction.
+
+Pad the shores with isolated vertices to equal sizes. The sums
+of the degree deficits from \(m\) on the two shores agree. Join
+arbitrary deficient vertices on opposite shores until the graph
+is \(m\)-regular, allowing parallel edges. At any positive regular
+degree \(d\), the \(d|S|\) edges from a left set \(S\) enter at
+most \(d|N(S)|\) available incidences. Thus the neighborhood
+condition holds and the first assertion gives a perfect matching.
+Remove it and repeat until the degree is zero. Restriction of
+these matchings to the original edges proves the coloring assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}\textup{(i)}]
+A core vertex \(v\) has degree \(m d_L(v)\), and each pool vertex
+has degree \(|E(L)|\). A core pair has codegree \(m\) if it is an
+edge of \(L\) and zero otherwise. A mixed pair \(v,z\) has codegree
+\(d_L(v)\), and two pool vertices have codegree zero. Distinctness
+of the triples proves the asserted profile.
+
+Projection sends each matching to a matching of \(mL\) with copies
+indexed by their pool labels. The star at any \(z\) requires
+\(|E(L)|\) colors. For a fractional cover, forget the pool labels
+after projection and divide all weights by \(m\). The original
+edges of \(L\) each had \(m\) units of coverage and now have one.
+These observations give
+\[
+ \chi'(H)\ge\max\{\chi'(mL),|E(L)|\},\qquad
+ F(H)\ge\max\{mF(L),|E(L)|\}.
+\]
+
+For the ordinary upper bound, color \(mL\) with
+\(a=\max\{\chi'(mL),|E(L)|\}\) colors, allowing empty classes.
+Balance by Lemma~\ref{lem:balance}. Since there are \(m|E(L)|\)
+copies and \(a\ge|E(L)|\), every class has size at most \(m\).
+Make a bipartite graph on the original edges of \(L\) and the
+classes, with one incidence edge per copy. Its left degrees are
+\(m\) and its right degrees are at most \(m\). Use
+Lemma~\ref{lem:Hall} to color its incidences with the \(m\)
+members of \(Z\). Each original edge uses every pool label once,
+and the labels in any class are distinct. Assigning those labels
+to the copies turns each class into a matching of triples.
+
+For the fractional upper bound put \(a_f=\max\{mF(L),|E(L)|\}\).
+Let an optimal cover of \(L\) have \(r\) positive weights.
+For a positive integer \(N\), take \(\lceil mNw\rceil\) copies of
+each matching of weight \(w>0\). Their number is at most
+\(mNF(L)+r\le\lceil Na_f\rceil+r\). Add empty classes up to that
+last integer. Every original edge occurs at least \(mN\) times.
+Delete surplus occurrences and balance the resulting partition
+of \((mN)L\). Its largest class has size at most
+\[
+ \left\lceil\frac{mN|E(L)|}{\lceil Na_f\rceil+r}\right\rceil\le m .
+\]
+In each class take a uniformly random injection of its edges into
+\(Z\). The resulting triple set is a matching, and each occurrence
+of an edge has probability \(1/m\) of receiving any prescribed
+label. A particular triple has expected multiplicity \(mN/m=N\)
+over the classes. Give each class distribution weight \(1/N\),
+meaning that each outcome receives its probability divided by
+\(N\). The resulting fractional cover has mass
+\((\lceil Na_f\rceil+r)/N\). Letting \(N\) tend to infinity gives
+\(F(H)\le a_f\).
+\end{proof}
+
+For instance \(F(C_5)=5/2\). Matchings have size at most two,
+and the five pairs of disjoint edges, each with weight \(1/2\),
+cover the cycle. With \(m=2\) these five pairs partition \(2C_5\)
+after assigning the copy labels. With \(m=3\) add a three-coloring
+of \(C_5\). The resulting ordinary values for the equal-pool
+systems are five and eight, meeting the rounded fractional bounds.
+At the other extreme, let \(L\) be a matching of size \(m\).
+Index its edges and the pool by \(\mathbb Z_m\). Coloring edge
+\(i\) with label \(j\) by \(i+j\) gives \(F=\chi'=D=C_2=m\).
+
+\subsection{Fixed supports and a bounded core}
+
+\begin{lemma}[Rounding on fixed supports]\label{lem:support}
+For any system with \(p\) different nonempty supports carrying
+positive integral multiplicities,
+\[
+                              \chi'\le F+p .
+\]
+\end{lemma}
+\begin{proof}
+The empty case is immediate. Project the matchings of an optimal
+cover to support matchings. Each matching uses at most one label
+on a support, and the resulting weights meet the multiplicity
+vector exactly. Conversely, in each support matching choose a
+uniform label at each used support. Splitting its weight according
+to this distribution gives unit coverage at each label. Thus the
+support problem has optimum \(F\).
+
+Discard empty columns. Let \(A\) have as columns the incidence
+vectors of the positive-weight support matchings and let \(w\)
+be their weights. If the columns are dependent, choose nonzero
+\(z\) with \(Az=0\) and change its sign if needed to make
+\(\sum_i z_i\le0\). Since the columns are nonnegative and nonzero,
+\(z\) has both signs. Put
+\[
+              \alpha=\min_{i:z_i<0}w_i/(-z_i)>0 .
+\]
+Replacing \(w\) by \(w+\alpha z\) preserves the demand vector
+and nonnegativity, makes at least one weight zero and cannot
+increase the objective. Optimality excludes strict decrease.
+After finitely many steps at most \(p\) independent columns remain.
+Round each weight up, delete surplus occurrences and assign the
+labels bijectively on each support. This uses at most \(F+p\)
+matchings.
+\end{proof}
+
+The independent columns also give a rational optimum, by solving
+a nonsingular square subsystem of the demand equations. Scaling
+all demands by an integer scales \(F\) by that integer, since
+scaling and dividing covers are inverse operations on the support
+problem. At multiples of a common denominator the scaled optimum
+is attained integrally. In particular, the half-weight colors of
+Proposition~\ref{prop:canonical} themselves give an optimal ordinary
+coloring upon doubling every job.
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}\textup{(ii)}]
+Call the fixed \(b\)-set the core. First keep only triples with
+exactly two core points whose core pair occurs in at least \(R_b\)
+such triples. Projecting them to their core pairs gives a multigraph
+on at most \(P_b\) supports, with fractional index at most \(F\)
+by restriction and projection. Lemma~\ref{lem:support} colors
+it with at most \(F+P_b\) colors.
+
+For each pair in turn assign its outside labels to its prescribed
+color slots. Its \(m\ge R_b\) labels are distinct by simplicity
+and its \(m\) slots have different colors. A label is incompatible
+with a slot if a previously processed pair has used it in that
+color. Any label forbids at most \(P_b\) slots, since each other
+pair uses it at most once. Any slot forbids at most
+\(\lfloor b/2\rfloor\) labels, since the core pairs using its
+color form a matching. In the bipartite graph of allowed assignments
+a nonempty set of at most \(m-P_b\) labels has at least \(m-P_b\)
+neighbors from any one member. A larger set has more than
+\(m-P_b\ge\lfloor b/2\rfloor\) members, so it has every slot as
+a neighbor. Lemma~\ref{lem:Hall} assigns all labels, preserving
+properness at the outside points as well.
+
+The small pairs omitted at the start contribute degree at most
+\((b-1)R_b\) at a core point and at most \(P_b\) at any outside
+point. Triples inside the core contribute at most
+\(\binom{b-1}2\le P_b\) at a core point. The remaining maximum
+degree is therefore at most \((b-1)R_b+P_b\). Greedy coloring
+with at most three times this many fresh colors proves
+\eqref{eq:core}.
+\end{proof}
+
+In particular the error in \eqref{eq:core} is \(O(b^3)\), so this
+elementary argument already suffices when \(b=o(D^{1/3})\).
+
+\subsection{Two benchmarks and a blow-up}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}\textup{(iii)}]
+Give each edge of a triangle \(m\) private third points, all \(3m\)
+points distinct. Each triangle vertex lies in \(2m\) triples,
+each triangle pair in \(m\), and each other occurring pair in one.
+All \(3m\) jobs intersect pairwise, so a matching covers at most
+one and \(F\ge3m\). Greedily choosing distinct colors from lists
+of size \(3m\) proves equality of all three indices.
+
+For the second example take \(P(D)\) and append a different private
+third vertex to every labeled edge. All conflicts are unchanged.
+The old vertices have degree \(D\), spoke pairs have multiplicity
+\(D-2\), and every other occurring pair has codegree one. The triples
+are distinct. Lemma~\ref{lem:P} gives \(F=D\) and \(\chi'=D+1\).
+\end{proof}
+
+A complete blow-up illustrates another way the fractional benchmark
+can change. In a fixed simple triple system of maximum degree
+\(d>0\) and maximum pair codegree \(b\), replace every point by
+\(a\) clones and each triple by all choices of one clone per point.
+Then \(D'=a^2d\) and \(C'_2=ab\), by choosing the two or one
+remaining clones. Two clones of the same point never occur together.
+Since \(1-26/72=23/36>1/2\), eventually
+\(ab<(D')^{23/36}\). No pair is then assigned in
+Theorem~\ref{thm:A}, giving \(\clist=D'+O((D')^{71/72})\).
+For example the seven translates of \(\{0,1,3\}\) in
+\(\mathbb Z_7\) have \(d=3\), \(b=1\) and \(F=7\), since their
+six ordered nonzero differences exhaust the nonzero residues and
+all translates meet. The leading term after blow-up is \(3a^2\).
+
+The lost constraint can be seen already on the triangle example
+with \(m=1\). With two clones per point, use different clones of
+each triangle vertex on its two incident edges. All three triples
+now lift disjointly. Projecting that matching and dividing by two
+gives weight \(1/2\) per original edge. Its vertex loads are at
+most one, yet its total weight \(3/2\) exceeds the maximum original
+matching size. This explains why projection of such a blow-up does
+not supply a point of the original matching polytope.
+
+\section{Scope of the finite verification}\label{sec:finite}
+
+The accompanying program
+\href{https://github.com/zxcipo753/sharp-uniformity-dichotomy-kahn-conjecture-simple-hypergraphs/blob/main/verify_simple_kahn_dichotomy.py}{\texttt{verify\_simple\_kahn\_dichotomy.py}}
+uses integer and rational arithmetic. The infinite families, the
+probabilistic estimates and all asymptotic assertions are proved
+analytically above. We describe which finite calculations can be
+reproduced independently of those proofs.
+
+\paragraph{Incidence and coloring certificates.}
+The program constructs every labeled job of the sixteen-permutation
+example at \(D=6\), with \(9572\) supports, \(40920\) jobs and
+\(20240\) designated vertices, and checks its private extension
+at \(k=4\). It verifies the half-weight columns, a tight star
+and a seven-coloring. Thus \(F=6\), and the lower bound in
+Section~\ref{subsec:old} gives equality \(\chi'=7\).
+For the short trees the sizes are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\(D\)&3&4&5&6&7&8&9\\
+\midrule
+Jobs&348&464&580&2784&3248&3712&16704\\
+Colors in witness&4&5&6&7&8&9&12\\
+\bottomrule
+\end{tabular}
+\end{center}
+Private extensions are tested at \(k=4,5,7\) for \(3\le D\le8\)
+and at \(k=4\) for \(D=9\). At every occupied vertex the program
+checks disjointness of the assigned columns and of the assigned
+ordinary colors. Each job has two of the \(2D\) columns. At \(D=9\)
+it also splits each ordinary color in two according to the parity
+of \(j+\lfloor j/7\rfloor\) on zero-based job labels \(j\).
+The discrepancy checks in this coloring give \(1108\) root errors
+and \(2146\) directed leaf errors. The twelve-color witness alone
+gives an upper bound on the full index at \(D=9\).
+
+\paragraph{Permutations and local tests.}
+The program checks \(276=2^2+2^4+2^8\) functions on subset inputs
+for \(q=1,2,3\), the Petersen matching calculations, and the shifted
+placements of \(1,8,48,256,1280\) copies for \(q=1,\ldots,5\).
+The root count for \(X_A\) is \(3\cdot2^q+3^{q-|A|}\). Each
+of the three uniform inputs contributes \(2^q\) words, and an
+intersection equal to \(A\) allows three symbols at each position
+outside \(A\).
+
+For the five shifts used at the tested sizes, let \(A\) now denote
+the sum of their permutation matrices and transposes. Exact symmetric
+elimination checks positive pivots for
+\(6I-A+5\mathbf1\mathbf1^{\mathsf T}/n\). Completing the square
+at successive pivots gives positive definiteness. Thus on vectors
+of sum zero \(v^{\mathsf T}Av\le6\|v\|^2\). For
+\(v=\ind_U-(u/n)\mathbf1\), \(u=|U|\), we obtain
+\[
+ 2\,|\{\text{outgoing arcs of }U\}|
+   =v^{\mathsf T}(10I-A)v\ge4u(1-u/n).
+\]
+The equality follows by expanding the squared indicator differences
+along labeled arcs and using equality of the two cut directions.
+This certifies escape for \(u\le n/2\). Cuts are also counted
+directly for the tested sizes \(n\le15\).
+
+For the earlier affine maps, let \(c\) be the minimum number of
+two-step labeled walks from zero to any residue. Translation by
+\(17^2j\) gives the same minimum from \(j\). At least \(u(n-u)c\)
+walks start in \(U\) and end outside. Each uses an outgoing arc,
+and a given arc occurs in at most \(2\cdot16\) walks counting
+both positions. For \(u\le n/2\), the checked inequality
+\(nc\ge4\cdot16\) therefore suffices. These certificates concern
+the particular tuples used in the finite examples.
+
+\paragraph{Prefixes and regularity.}
+For \(q=1\) the single light copy is disjoint from all nodes of
+positive multiplicity, since at its endpoints \(C=[q]\).
+The first light prefixes with no \(D\)-coloring have lengths
+\(14,19,24\) at \(D=3,4,5\), respectively. Recursive search
+branches on the used colors and one representative of the as yet
+unused colors. Relabeling the unused colors makes their branches
+equivalent. For counting, the representative branch is multiplied
+by their number. Counts for prefixes of \(P(3)\) of lengths
+\(0,\ldots,7\) with two, three and four colors are compared with
+\eqref{eq:B}. At \(D=3\) the full and selected regular examples
+have \(10590,10560\) jobs at \(k=4\) and \(22134,22071\) at
+\(k=5\), respectively. For a site of degree \(b_x\), pairing its
+\(2(D-b_x)\) free columns gives one pair per slope for the
+fractional certificate.
+
+\paragraph{Rounding checks.}
+The \(1023\) nonempty simple triple systems on five labeled points
+give \(3680\) cases with integer cutoffs from one through \(C_2+1\).
+The program checks the heavy-pair counts and the block bounds for
+the sorted pair order. Small benchmark dual certificates in the
+vertex tests enumerate \(225\) matching rows. The program also
+checks numerical inequalities, \(3492\) path and cycle mixing
+outcomes, products with omitted factors, \(192\) designation cases
+and \(768\) marking outcomes on a two-job example. These last
+checks include single-mark resampling and normalization when the
+divisor is positive, with the joint survival comparison tested
+when \(\lambda\le\theta\). There are \(92\) named negative controls,
+each requiring a specified rejection. No exhaustive coloring search
+on the large systems is used.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{BLR}
+M.~Blum, M.~Luby and R.~Rubinfeld,
+\href{https://doi.org/10.1016/0022-0000(93)90044-W}{\emph{Self-testing/correcting with applications to numerical problems}},
+J. Comput. System Sci. \textbf{47} (1993), no.~3, 549--595.
+
+\bibitem{BLM}
+S.~Boucheron, G.~Lugosi and P.~Massart,
+\href{https://doi.org/10.1093/acprof:oso/9780199535255.001.0001}{\emph{Concentration Inequalities: A Nonasymptotic Theory of Independence}},
+Oxford University Press, Oxford, 2013.
+
+\bibitem{deWerra}
+D.~de Werra, \emph{Equitable colorations of graphs},
+Rev. Fran\c{c}aise Informat. Recherche Op\'erationnelle
+\textbf{5} (1971), no.~R-3, 3--8.
+
+\bibitem{FHK}
+S.~Frederickson, Y.~Hao and T.~Kelly,
+\emph{Improved bounds for the chromatic index of \(k\)-uniform hypergraphs},
+preprint, 2026, \href{https://arxiv.org/abs/2607.03573}{arXiv:2607.03573}.
+
+\bibitem{GK}
+S.~Gould and T.~Kelly,
+\emph{Advancing the R\"odl Nibble: New bounds on matchings and the list chromatic index of hypergraphs},
+preprint, 2025, \href{https://arxiv.org/abs/2511.11375}{arXiv:2511.11375}.
+
+\bibitem{Kahn96l}
+J.~Kahn, \href{https://doi.org/10.1006/jcta.1996.0001}{\emph{Asymptotically good list-colorings}},
+J. Combin. Theory Ser. A \textbf{73} (1996), no.~1, 1--59.
+
+\bibitem{Kahn96m}
+J.~Kahn, \href{https://doi.org/10.1006/jctb.1996.0067}{\emph{Asymptotics of the chromatic index for multigraphs}},
+J. Combin. Theory Ser. B \textbf{68} (1996), no.~2, 233--254.
+
+\bibitem{Kahn00}
+J.~Kahn, \href{https://sites.math.rutgers.edu/~jkahn/LMULTI.pdf}{\emph{Asymptotics of the list-chromatic index for multigraphs}},
+Random Structures Algorithms \textbf{17} (2000), no.~2, 117--156.
+
+\bibitem{survey}
+D.~Y.~Kang, T.~Kelly, D.~K\"uhn, A.~Methuku and D.~Osthus,
+\href{https://doi.org/10.4171/8ECM/11}{\emph{Graph and hypergraph colouring via nibble methods: a survey}},
+in \emph{European Congress of Mathematics}, EMS Press, Berlin, 2023,
+pp.~771--823, \href{https://arxiv.org/abs/2106.13733}{arXiv:2106.13733}.
+
+\bibitem{McDiarmid}
+C.~J.~H.~McDiarmid, \emph{The solution of a timetabling problem},
+J. Inst. Math. Appl. \textbf{9} (1972), no.~1, 23--34.
+
+\bibitem{PWpower}
+Q.~Peng and P.~Wu,
+\emph{Power-saving list edge coloring of simple 3-uniform and bounded-triple-codegree hypergraphs above the fractional chromatic index},
+Zenodo preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.25127214}{doi:10.5281/zenodo.25127214}.
+
+\bibitem{PWgap}
+Q.~Peng and P.~Wu,
+\emph{A linear gap between the chromatic and fractional chromatic indices of uniform multihypergraphs},
+Zenodo preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.25130549}{doi:10.5281/zenodo.25130549}.
+
+\bibitem{PWphase}
+Q.~Peng and P.~Wu,
+\emph{Exact triple-codegree phase transition for list and ordinary edge coloring of simple 4-uniform hypergraphs},
+Zenodo preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.25133217}{doi:10.5281/zenodo.25133217}.
+
+\bibitem{PS}
+N.~Pippenger and J.~Spencer,
+\href{https://doi.org/10.1016/0097-3165(89)90074-5}{\emph{Asymptotic behavior of the chromatic index for hypergraphs}},
+J. Combin. Theory Ser. A \textbf{51} (1989), no.~1, 24--42.
+
+\bibitem{QLS}
+C.~Qiao, Z.~Lu and H.~Song,
+\emph{The Proof of the Alon--Kim Conjecture},
+preprint, 2026, \href{https://arxiv.org/abs/2611.13698}{arXiv:2611.13698}.
+
+\end{thebibliography}
+\end{document}

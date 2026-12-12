@@ -1,0 +1,47 @@
+{
+  "title": "Sharp uniformity dichotomy for Kahn's conjecture on simple hypergraphs",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": [],
+      "type": "ContactPerson"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-13",
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "description": "<p>Let D be the maximum degree and F the fractional chromatic index of a finite hypergraph. On simple hypergraphs of fixed uniformity k ≥ 2, the list, ordinary and fractional chromatic indices are asymptotically equivalent as D tends to infinity exactly when k ≤ 3.</p>\n<p>For a nonempty simple triple system put s = D<sup>1/72</sup>. Visit the vertex pairs in any order, assigning each pair to all still unassigned triples containing it whenever their number is at least Ds<sup>−26</sup>. Let J be the multigraph of assigned pair occurrences and T the larger of D and the fractional chromatic index of J. Then T ≤ F and the list chromatic index is at most ⌈T + 2<sup>1026</sup>D<sup>71/72</sup>⌉. The coefficient can be reduced to 800 for s ≥ 2<sup>1024</sup>. The bound allows arbitrary pair codegrees and arbitrary lists. The proof combines local mixtures of graph matchings with delayed singleton updates, separate capacity for dependent incidences and a matching process with exact normalization at surviving jobs.</p>\n<p>For every k ≥ 4 and D ≥ 3, put q = ⌊D/3⌋. There are simple D-regular k-uniform hypergraphs with F = D, maximum pair and triple codegrees D, and all maximum codegrees of orders four through k equal to one. Their ordinary chromatic index lies between D + ⌈q/5981⌉ and D + q. The excess over F is at least D/17945, or D/17943 when D is divisible by three. Five permutations connect short trees that transmit color choices to shifted copies of the Petersen graph. Counting disagreements across the palette and the two-edge defect of each copy gives q ≤ 5981t for every coloring with D + t colors.</p>\n<p>For every integer 1 ≤ j ≤ ⌈q/5981⌉, a prefix of the light edges yields ordinary chromatic index exactly D + j with the same codegree profile and F = D. Transversal edges over a prime field give regular realizations preserving both ordinary and fractional indices. For simple triples, joining every edge of a graph to a common pool gives exact formulas for these indices. Triples meeting a fixed b-set in at least two points have ordinary chromatic index at most F + O(b<sup>3</sup>). A family obtained by adding private points to Petersen edges has F = D and ordinary chromatic index D + 1 for every D ≥ 3.</p>",
+  "keywords": [
+    "hypergraph edge coloring",
+    "list chromatic index",
+    "fractional chromatic index",
+    "simple hypergraphs",
+    "triple codegree",
+    "Petersen graph",
+    "nibble method"
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/zxcipo753/sharp-uniformity-dichotomy-kahn-conjecture-simple-hypergraphs",
+      "relation": "isSupplementedBy"
+    }
+  ]
+}
